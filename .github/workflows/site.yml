@@ -1,0 +1,36 @@
+name: Site
+# Puts the page up when main changes, and again every morning with fresh numbers.
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "11 0 * * *" }] # 5:41 in the morning, India
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  site:
+    if: vars.SITE == 'on' # off until Debanjan says go: Settings, Secrets and variables, Actions, Variables
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.up.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - name: Start from the numbers that are live now, so history is kept
+        env: { LIVE: "${{ steps.pages.outputs.base_url }}" }
+        run: |
+          for f in data.json sky.json; do
+            if curl -fsSL -m 30 "$LIVE/$f" -o /tmp/$f && python3 -m json.tool /tmp/$f >/dev/null; then cp /tmp/$f site/$f; fi
+          done
+      - name: Fresh numbers. If a source is down, the old file stays
+        if: github.event_name != 'push'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 tools/collect.py site/data.json /tmp/new.json && mv /tmp/new.json site/data.json || echo "::warning::GitHub numbers not updated"
+          python3 tools/nasa.py /tmp/sky_new.json && mv /tmp/sky_new.json site/sky.json || echo "::warning::NASA numbers not updated"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with: { path: site }
+      - id: up
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
