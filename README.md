@@ -6,7 +6,17 @@
 
 [Open the page](https://debanjan0212.github.io/open-source-star-map/), from 1 January 2027 · [How it works](docs/architecture.md) · [The story](docs/story.md) · [What is next](docs/roadmap.md) · [Help out](CONTRIBUTING.md)
 
-<img src="docs/img/tour.webp" width="920" alt="Someone picks film, Claude and skills, gets the best 20, and copies them as a prompt">
+<p>
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-ffc681"></a>
+<img alt="No login" src="https://img.shields.io/badge/login-not%20needed-2f9e5b">
+<img alt="No tracking" src="https://img.shields.io/badge/tracking-none-2f9e5b">
+<img alt="Seven languages" src="https://img.shields.io/badge/languages-7-4a7bd0">
+<a href="https://github.com/debanjan0212/open-source-star-map/actions/workflows/site.yml"><img alt="Site" src="https://github.com/debanjan0212/open-source-star-map/actions/workflows/site.yml/badge.svg?branch=main"></a>
+</p>
+
+<a href="docs/tour.mp4"><img src="docs/img/tour.webp" width="920" alt="Someone picks film, Claude and skills, gets the best 20, and copies them as a prompt"></a>
+
+<sub><a href="docs/tour.mp4">▶ Watch it with sound (0:14)</a></sub>
 
 </div>
 
@@ -32,6 +42,8 @@ There is more when you have time: how to run a tool on Mac, Windows or Linux, wh
 
 ## Five workers, one of them human
 
+<img src="docs/img/workers.svg" width="100%" alt="Work moves from Scout to Builder to Reel maker, waits at Human for a yes, then goes on to Analyst">
+
 | Worker | What it does | Today |
 | --- | --- | --- |
 | **Scout** | Finds what is taking off | Working |
@@ -46,15 +58,17 @@ The plan is simple. The agents do about 95 percent. The last 5 percent is a pers
 
 ## What you need
 
-| To do this | You need | Sign in |
-| --- | --- | --- |
-| Use the page | A browser | No |
-| Run it on your laptop | Git and Python 3 | No |
-| Refresh the numbers | The same, and about 25 minutes | No |
-| Put up your own copy | A GitHub account | GitHub |
-| Make reels like ours | A Mac with [Voicebox](https://github.com/jamiepine/voicebox) for your own voice, ffmpeg, and Claude to do the work | Claude, Instagram and Buffer |
+**Only to use it?** A browser. That is all.
 
-No cloud account, no database and no AI key for the page itself. AI video is extra, it is paid, and you can skip it.
+| | To run your own copy | To make reels like us |
+| --- | --- | --- |
+| **Computer** | Any laptop | A Mac with Apple silicon |
+| **Tools** | Git, Python 3 | The same, plus Node.js, ffmpeg and [Voicebox](https://github.com/jamiepine/voicebox) |
+| **AI model** | None | Claude. Any strong coding model should do, we only tried Claude |
+| **Cloud** | None. GitHub hosts it for free | None |
+| **Database** | None | None |
+| **Sign in** | GitHub, only if you want it on the web | GitHub, Claude, Instagram, Buffer |
+| **Money** | Nothing | Your Claude plan. AI video is extra, and you can skip it |
 
 ## Run it on your laptop
 
