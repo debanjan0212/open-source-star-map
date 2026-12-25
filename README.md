@@ -16,7 +16,7 @@
 
 <a href="https://debanjan0212.github.io/open-source-star-map/tour.mp4"><img src="docs/img/tour.webp" width="920" alt="Someone picks film, Claude and skills, gets the best 20, and copies them as a prompt"></a>
 
-<sub><a href="https://debanjan0212.github.io/open-source-star-map/tour.mp4">▶ Watch it with sound (0:14)</a></sub>
+<sub><a href="https://debanjan0212.github.io/open-source-star-map/tour.mp4">▶ Watch the tour (0:14)</a></sub>
 
 </div>
 
@@ -33,11 +33,10 @@ This is the other way. The link is right there. Open it, try it, close it.
 
 Already have some? Paste their names and it skips them.
 
-There is more when you have time: how to run a tool on Mac, Windows or Linux, what an AI model will cost you, what happens when a cloud goes down, and your own city on the map.
+There is more when you have time: how to run a tool on Mac, Windows or Linux, what an AI model will cost you, and your own city on the map.
 
 <p align="center">
-<img src="docs/img/city.jpg" width="49%" alt="Bengaluru with its wards and how many developers say they live there">
-<img src="docs/img/above.jpg" width="49%" alt="The night sky over India with star names and the Moon">
+<img src="docs/img/city.jpg" width="70%" alt="Bengaluru with its wards and how many developers say they live there">
 </p>
 
 ## Five workers, one of them human
@@ -86,7 +85,6 @@ Open http://localhost:8000. You should see the Earth in a few seconds. A double 
 ```bash
 cd ..
 python3 tools/collect.py site/data.json new.json && mv new.json site/data.json
-python3 tools/nasa.py site/sky.json
 python3 tools/find.py find.json && mv find.json site/find.json
 ```
 
