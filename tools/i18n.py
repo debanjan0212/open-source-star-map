@@ -1,7 +1,75 @@
 """The six translations of the page. Edit a line here, then run: python3 tools/i18n.py
 Each line is: English | Chinese | Japanese | Korean | Spanish | French | Portuguese"""
 import json,re
-T='''Above you|你的头顶|あなたの頭上|당신 머리 위|Sobre ti|Au-dessus de vous|Acima de você
+T='''Find|查找|探す|찾기|Buscar|Trouver|Encontrar
+What do you need?|你需要什么？|何が必要ですか？|무엇이 필요하세요?|¿Qué necesitas?|De quoi avez-vous besoin ?|Do que você precisa?
+Pick your work, your AI and the kind. The links are right here. No comment, no DM, no email.|选择你的工作、你的 AI 和类型。链接就在这里。不用评论，不用私信，不用邮箱。|仕事、使っている AI、種類を選んでください。リンクはここにあります。コメントも DM もメールも不要です。|하는 일, 쓰는 AI, 종류를 고르세요. 링크는 바로 여기 있습니다. 댓글도 DM도 이메일도 필요 없습니다.|Elige tu trabajo, tu IA y el tipo. Los enlaces están aquí. Sin comentarios, sin mensajes, sin correo.|Choisissez votre travail, votre IA et le type. Les liens sont ici. Pas de commentaire, pas de message, pas d'e-mail.|Escolha seu trabalho, sua IA e o tipo. Os links estão aqui. Sem comentário, sem DM, sem e-mail.
+My work|我的工作|私の仕事|내 일|Mi trabajo|Mon travail|Meu trabalho
+I use|我使用|使っている AI|내가 쓰는 AI|Uso|J'utilise|Eu uso
+I want|我想要|ほしいもの|원하는 것|Quiero|Je veux|Eu quero
+Or type a word, like invoice|或输入一个词，例如 invoice|または単語を入力。例 invoice|또는 단어를 입력하세요. 예: invoice|O escribe una palabra, como invoice|Ou tapez un mot, comme invoice|Ou digite uma palavra, como invoice
+Social media|社交媒体|SNS|소셜 미디어|Redes sociales|Réseaux sociaux|Redes sociais
+YouTube and video|YouTube 和视频|YouTube と動画|유튜브와 영상|YouTube y video|YouTube et vidéo|YouTube e vídeo
+Film|电影|映画|영화|Cine|Cinéma|Cinema
+Music|音乐|音楽|음악|Música|Musique|Música
+Photos|照片|写真|사진|Fotos|Photos|Fotos
+Design|设计|デザイン|디자인|Diseño|Design|Design
+Writing|写作|文章|글쓰기|Escritura|Écriture|Escrita
+Coding|编程|プログラミング|코딩|Programación|Programmation|Programação
+DevOps and cloud|DevOps 和云|DevOps とクラウド|DevOps와 클라우드|DevOps y nube|DevOps et cloud|DevOps e nuvem
+Security|安全|セキュリティ|보안|Seguridad|Sécurité|Segurança
+Data|数据|データ|데이터|Datos|Données|Dados
+Project management|项目管理|プロジェクト管理|프로젝트 관리|Gestión de proyectos|Gestion de projet|Gestão de projetos
+B2B sales|B2B 销售|B2B 営業|B2B 영업|Ventas B2B|Vente B2B|Vendas B2B
+Online shop|网店|ネットショップ|온라인 가게|Tienda en línea|Boutique en ligne|Loja online
+Marketing|市场营销|マーケティング|마케팅|Marketing|Marketing|Marketing
+Accounts and money|财务与记账|会計とお金|회계와 돈|Cuentas y dinero|Comptes et argent|Contas e dinheiro
+Health|健康|健康|건강|Salud|Santé|Saúde
+Medicine|医药|医薬|의약|Medicina|Médecine|Medicina
+Space|太空|宇宙|우주|Espacio|Espace|Espaço
+Factory|工厂|工場|공장|Fábrica|Usine|Fábrica
+Robots|机器人|ロボット|로봇|Robots|Robots|Robôs
+Smart home|智能家居|スマートホーム|스마트홈|Casa inteligente|Maison connectée|Casa inteligente
+Learning|学习|学習|학습|Aprendizaje|Apprentissage|Aprendizado
+Jobs|求职|就職|취업|Empleo|Emploi|Emprego
+Law|法律|法律|법률|Derecho|Droit|Direito
+Travel|旅行|旅行|여행|Viajes|Voyage|Viagem
+Anything|任何 AI|何でも|상관없음|Cualquiera|N'importe|Qualquer uma
+Codex or ChatGPT|Codex 或 ChatGPT|Codex か ChatGPT|Codex 또는 ChatGPT|Codex o ChatGPT|Codex ou ChatGPT|Codex ou ChatGPT
+Everything|全部|すべて|전부|Todo|Tout|Tudo
+Skills|技能|スキル|스킬|Skills|Skills|Skills
+MCP servers|MCP 服务器|MCP サーバー|MCP 서버|Servidores MCP|Serveurs MCP|Servidores MCP
+Rules and prompts|规则和提示词|ルールとプロンプト|규칙과 프롬프트|Reglas y prompts|Règles et prompts|Regras e prompts
+AI agents|AI 智能体|AI エージェント|AI 에이전트|Agentes de IA|Agents IA|Agentes de IA
+Full apps|完整应用|アプリ|완성된 앱|Aplicaciones|Applications|Aplicativos
+Big lists|大列表|まとめリスト|모음 목록|Listas grandes|Grandes listes|Listas grandes
+{n} best of {m}|{m} 个中最好的 {n} 个|{m} 件中のベスト {n}|{m}개 중 최고 {n}개|Los {n} mejores de {m}|Les {n} meilleurs sur {m}|Os {n} melhores de {m}
+{n} found|找到 {n} 个|{n} 件|{n}개 찾음|{n} encontrados|{n} trouvés|{n} encontrados
+{n} saved|已保存 {n} 个|保存 {n} 件|{n}개 저장됨|{n} guardados|{n} enregistrés|{n} salvos
+Copy as a prompt|复制为提示词|プロンプトとしてコピー|프롬프트로 복사|Copiar como prompt|Copier en prompt|Copiar como prompt
+Download CSV|下载 CSV|CSV をダウンロード|CSV 다운로드|Descargar CSV|Télécharger le CSV|Baixar CSV
+My saved list ({n})|我的收藏（{n}）|保存リスト（{n}）|저장 목록({n})|Mi lista ({n})|Ma liste ({n})|Minha lista ({n})
+Save|保存|保存する|저장|Guardar|Enregistrer|Salvar
+Saved|已保存|保存済み|저장됨|Guardado|Enregistré|Salvo
+Show all {n}|显示全部 {n} 个|{n} 件すべて表示|{n}개 모두 보기|Ver los {n}|Tout voir ({n})|Ver todos os {n}
+Copied|已复制|コピーしました|복사됨|Copiado|Copié|Copiado
+Could not copy|无法复制|コピーできませんでした|복사하지 못했습니다|No se pudo copiar|Copie impossible|Não foi possível copiar
+Done|完成|完了|완료|Listo|Terminé|Pronto
+Not saved|未保存|保存できませんでした|저장되지 않음|No se guardó|Non enregistré|Não foi salvo
+Check the licence|请查看许可证|ライセンスを確認|라이선스 확인 필요|Revisa la licencia|Vérifiez la licence|Confira a licença
+Nothing here yet. Try another kind, or choose Anything.|这里还没有。换个类型，或选择“任何 AI”。|まだありません。別の種類か「何でも」を選んでください。|아직 없습니다. 다른 종류나 '상관없음'을 골라 보세요.|Aún no hay nada. Prueba otro tipo o elige Cualquiera.|Rien pour l'instant. Essayez un autre type, ou N'importe.|Nada ainda. Tente outro tipo ou escolha Qualquer uma.
+Best means liked, looked after, and free to use. We have not tested these. A skill or an MCP server can run commands on your computer, so read it first.|“最好”指受欢迎、有人维护、可免费使用。我们没有测试这些项目。技能或 MCP 服务器可以在你的电脑上运行命令，请先阅读。|「ベスト」は、人気があり、手入れされ、無料で使えるという意味です。私たちは試していません。スキルや MCP サーバーは PC でコマンドを実行できるので、先に読んでください。|'최고'는 인기 있고, 관리되고, 무료로 쓸 수 있다는 뜻입니다. 직접 시험하지는 않았습니다. 스킬이나 MCP 서버는 컴퓨터에서 명령을 실행할 수 있으니 먼저 읽어 보세요.|Mejor significa querido, cuidado y libre de usar. No los hemos probado. Un skill o un servidor MCP puede ejecutar comandos en tu equipo, así que léelo antes.|Meilleur veut dire aimé, entretenu et libre d'usage. Nous ne les avons pas testés. Un skill ou un serveur MCP peut lancer des commandes sur votre ordinateur, lisez-le d'abord.|Melhor quer dizer querido, bem cuidado e livre para usar. Não testamos estes. Um skill ou servidor MCP pode rodar comandos no seu computador, então leia antes.
+Already have some? We will skip them.|已经有一些了？我们会跳过它们。|もう持っていますか？それは除きます。|이미 있나요? 그건 빼 드립니다.|¿Ya tienes algunos? Los saltamos.|Vous en avez déjà ? Nous les sautons.|Já tem alguns? Nós pulamos.
+Run this, then paste the answer below. It stays in your browser.|运行这个，把结果粘贴到下面。内容只留在你的浏览器里。|これを実行し、結果を下に貼ってください。ブラウザの外には出ません。|이것을 실행하고 결과를 아래에 붙여 넣으세요. 브라우저 안에만 남습니다.|Ejecuta esto y pega la respuesta abajo. Se queda en tu navegador.|Lancez ceci, puis collez la réponse ci-dessous. Elle reste dans votre navigateur.|Rode isto e cole a resposta abaixo. Ela fica no seu navegador.
+Or take a ready bundle.|或者直接用现成的组合。|または、できあいのセットを。|아니면 준비된 묶음을 고르세요.|O toma un paquete listo.|Ou prenez un lot tout prêt.|Ou pegue um pacote pronto.
+Coming next.|接下来。|これから。|다음에 나올 것.|Lo que viene.|Bientôt.|Em breve.
+Sign in with Google, GitHub or Outlook, and keep your lists on every device.|用 Google、GitHub 或 Outlook 登录，在所有设备上保留你的列表。|Google、GitHub、Outlook でログインし、どの端末でもリストを使えます。|Google, GitHub, Outlook으로 로그인해 모든 기기에서 목록을 볼 수 있습니다.|Entra con Google, GitHub u Outlook y ten tus listas en todos tus equipos.|Connexion avec Google, GitHub ou Outlook, et vos listes sur tous vos appareils.|Entre com Google, GitHub ou Outlook e tenha suas listas em todos os aparelhos.
+Search in your own words, not only by filters.|用自己的话搜索，而不仅仅是筛选。|フィルターだけでなく、自分の言葉で検索。|필터만이 아니라 내 말로 검색.|Busca con tus propias palabras, no solo con filtros.|Cherchez avec vos mots, pas seulement avec des filtres.|Busque com suas palavras, não só com filtros.
+Tell us what you have, and get advice on what is missing.|告诉我们你有什么，我们建议你还缺什么。|持っているものを教えると、足りないものを提案します。|가진 것을 알려 주면 부족한 것을 추천합니다.|Dinos qué tienes y te decimos qué falta.|Dites-nous ce que vous avez, nous dirons ce qui manque.|Diga o que você tem e receba dicas do que falta.
+More than 20 in a download, for members.|会员一次可下载超过 20 个。|会員は 20 件より多くダウンロードできます。|회원은 한 번에 20개 넘게 받을 수 있습니다.|Más de 20 por descarga, para miembros.|Plus de 20 par téléchargement, pour les membres.|Mais de 20 por download, para membros.
+Loading the list.|正在加载列表。|リストを読み込み中。|목록을 불러오는 중입니다.|Cargando la lista.|Chargement de la liste.|Carregando a lista.
+The list did not load. Please open the page again.|列表没有加载。请重新打开页面。|リストを読み込めませんでした。もう一度開いてください。|목록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.|La lista no cargó. Abre la página otra vez.|La liste n'a pas chargé. Rouvrez la page.|A lista não carregou. Abra a página de novo.
+Above you|你的头顶|あなたの頭上|당신 머리 위|Sobre ti|Au-dessus de vous|Acima de você
 North|北|北|북|Norte|Nord|Norte
 East|东|東|동|Este|Est|Leste
 South|南|南|남|Sur|Sud|Sul
@@ -61,7 +129,6 @@ Falling now, till {d}.|正在进行，到 {d} 为止。|いま流れています
 Peak night. Go somewhere dark.|极大之夜，去黑暗的地方看。|ピークの夜。暗い場所へ。|절정의 밤. 어두운 곳으로 가세요.|La mejor noche. Busca un lugar oscuro.|La meilleure nuit. Allez dans un endroit sombre.|A melhor noite. Vá a um lugar escuro.
 Nothing close in the next few weeks.|未来几周没有近距离经过的。|この先数週間、近づくものはありません。|앞으로 몇 주 동안 가까이 오는 것이 없습니다.|Nada cercano en las próximas semanas.|Rien de proche dans les prochaines semaines.|Nada próximo nas próximas semanas.
 World|世界|世界|세계|Mundo|Monde|Mundo
-Bundles|工具包|セット|묶음|Kits|Kits|Kits
 New|最新|新着|신규|Nuevo|Nouveau|Novo
 Run|运行|実行|실행|Usar|Lancer|Usar
 Cost|费用|費用|비용|Coste|Coût|Custo
@@ -83,21 +150,17 @@ Taking off this month|本月走红|今月の急上昇|이달의 급상승|Despeg
 What is it|这是什么|これは何？|이게 뭐예요|Qué es|C'est quoi|O que é
 How to run it|怎么运行|動かし方|실행 방법|Cómo usarlo|Comment le lancer|Como usar
 Pick a field.|选择领域。|分野を選ぶ。|분야를 고르세요.|Elige un campo.|Choisissez un domaine.|Escolha uma área.
-AI agents|AI 智能体|AI エージェント|AI 에이전트|Agentes de IA|Agents IA|Agentes de IA
 AI models|AI 模型|AI モデル|AI 모델|Modelos de IA|Modèles IA|Modelos de IA
 New this month|本月新增|今月の新着|이달의 신규|Nuevo este mes|Nouveau ce mois-ci|Novo este mês
 Dev tools|开发工具|開発ツール|개발 도구|Herramientas|Outils de dev|Ferramentas
 Infra|基础设施|インフラ|인프라|Infraestructura|Infra|Infraestrutura
 Disaster recovery|灾难恢复|災害復旧|재해 복구|Recuperación ante desastres|Reprise après sinistre|Recuperação de desastres
-Learning|学习|学習|학습|Aprender|Apprendre|Aprender
 Or search {n} projects|或搜索 {n} 个项目|または {n} 件から検索|또는 프로젝트 {n}개 검색|O busca entre {n} proyectos|Ou cherchez parmi {n} projets|Ou busque em {n} projetos
 stars|星|スター|별|estrellas|étoiles|estrelas
 a day|每天|1日あたり|하루|al día|par jour|por dia
 Five workers. One of them is human.|五个伙伴，其中一个是人。|5 人の担当。1 人は人間。|다섯 일꾼. 그중 하나는 사람.|Cinco trabajadores. Uno es humano.|Cinq travailleurs. L'un est humain.|Cinco trabalhadores. Um deles é humano.
 Who holds the stars.|星星在谁手里。|スターを持つのは誰か。|별은 누가 가졌나.|Quién tiene las estrellas.|Qui détient les étoiles.|Quem tem as estrelas.
 Stars added up across each maker's 100 biggest projects.|每个作者最大的 100 个项目的星数总和。|各作者の上位 100 件のスターの合計。|제작자별 상위 100개 프로젝트의 별 합계입니다.|Suma de estrellas de los 100 proyectos más grandes de cada autor.|Total des étoiles des 100 plus gros projets de chaque auteur.|Soma das estrelas dos 100 maiores projetos de cada autor.
-What do you want to do?|你想做什么？|何をしたいですか？|무엇을 하고 싶나요?|¿Qué quieres hacer?|Que voulez-vous faire ?|O que você quer fazer?
-Pick a goal. The links are right here. No comment, no DM, no email.|选一个目标，链接就在这里。不用评论，不用私信，不用邮箱。|目的を選ぶだけ。リンクはここにあります。コメントも DM もメールも不要です。|목표를 고르세요. 링크는 바로 여기 있습니다. 댓글도 DM도 이메일도 필요 없습니다.|Elige una meta. Los enlaces están aquí. Sin comentar, sin mensajes, sin correo.|Choisissez un objectif. Les liens sont ici. Pas de commentaire, pas de message, pas d'e-mail.|Escolha um objetivo. Os links estão aqui. Sem comentar, sem mensagem, sem e-mail.
 Open on GitHub|在 GitHub 打开|GitHub で開く|GitHub에서 열기|Abrir en GitHub|Ouvrir sur GitHub|Abrir no GitHub
 Good to know.|小提示。|知っておくこと。|알아 두세요.|Conviene saber.|Bon à savoir.|Bom saber.
 Set up Claude|配置 Claude|Claude を準備|Claude 설정|Configurar Claude|Configurer Claude|Configurar o Claude

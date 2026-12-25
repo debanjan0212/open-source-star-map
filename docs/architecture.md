@@ -21,14 +21,16 @@ flowchart TB
   subgraph daily["Once a day, on GitHub Actions"]
     c["tools/collect.py<br/>counts projects and cities"]
     n["tools/nasa.py<br/>reads asteroid paths"]
+    q["tools/find.py<br/>best projects for 26 kinds of work"]
   end
   subgraph site["GitHub Pages, plain files"]
     h["index.html<br/>the whole page"]
-    d["data.json, sky.json<br/>change every day"]
+    d["data.json, sky.json, find.json<br/>change every day"]
     f["maps, stars, fonts, Earth pictures<br/>almost never change"]
   end
   c --> d
   n --> d
+  q --> d
   d --> h
   f --> h
 ```
@@ -42,7 +44,9 @@ flowchart LR
   t["The clock"] --> a["Astronomy Engine<br/>where are the Sun, Moon and planets"]
   a --> e["The Earth<br/>three.js"]
   a --> s["The sky page"]
-  d["data.json"] --> l["Lists, bundles, search"]
+  d["data.json"] --> l["Lists and bundles"]
+  q["find.json"] --> r["The finder<br/>work, AI, kind"]
+  r --> o["Links, prompt, CSV, saved list"]
   d --> e
   m["maps.json"] --> k["City map<br/>drawn on a canvas"]
   a -->|is it day there?| k
@@ -74,7 +78,7 @@ sequenceDiagram
 | We chose | Instead of | Because |
 | --- | --- | --- |
 | One HTML file | React and a build | You can read it top to bottom, and it will still open in ten years. |
-| Plain JSON files | A database | About 300 projects. A file is enough. |
+| Plain JSON files | A database | About 3,000 projects. A file is enough, and nobody has to log in. |
 | Working out planets in the browser | Asking NASA every second | The maths is exact enough. We checked Mars against NASA JPL and it was about 1 arc second off, which no eye can see. |
 | Showing the city only | Showing people | Nobody agreed to be put on a map. |
 

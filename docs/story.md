@@ -22,6 +22,8 @@ So the idea was one place where the link is open, the tool is explained in one l
 
 **The lag.** That sound has a quiet quarter of a second at the start. So it always felt late. We now start it from the part you can hear.
 
+**The shop.** The first reel plan had a phone stand and a small online shop. It worked, and it was the wrong story. I did not start this to sell a phone stand. I started it because good work is out there and people cannot find it. So the finder came in: tell it your work, your AI and the kind, and it gives you the best 20.
+
 ## What I learnt
 
 - Say what you like, not only what you hate. "Like a flight tracker" was worth more than ten complaints.
@@ -39,4 +41,4 @@ So the idea was one place where the link is open, the tool is explained in one l
 
 ## What is next
 
-A reel a day from 1 January 2027, one bundle every Monday, and honest numbers after the first month.
+A reel a day from 1 January 2027, one bundle every Monday, and honest numbers after the first month. The bigger plan is in [What is next](roadmap.md).
