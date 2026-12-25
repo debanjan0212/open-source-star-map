@@ -4,6 +4,9 @@ Newest first. One line for each real change, with the reason.
 
 ## 26 December 2026
 
+- **New look.** A classy headline font, and one word in each headline written by hand. The Earth now keeps turning.
+- **No empty gaps.** The first screen has work buttons, real counts and the five fastest new projects. "Bengaluru leads" now says what it means: it has the most developers, with the top ten cities beside it.
+- **The coming soon page** has the live Earth, a better countdown and what you will get.
 - **Took out the sound.** It played three or four times on one long swipe, and a quiet page is better than a page that gets it wrong.
 - **Took out the Sky page and the DR page.** This is a place to find projects. Those two did not help anybody find one. The page is lighter too.
 - **The finder.** Pick your work, your AI and the kind, get the best 20 out of about 2,700 projects. Links, a ready prompt, CSV and a saved list. Downloads stop at 20. The whole list can still be seen on the page.
