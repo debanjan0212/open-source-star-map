@@ -8,7 +8,7 @@ permissions: { contents: read }
 concurrency: { group: site, cancel-in-progress: false }
 jobs:
   site:
-    if: vars.SITE == 'on' # off until Debanjan says go: Settings, Secrets and variables, Actions, Variables
+    if: vars.SITE == 'on' # set SITE to on in Settings, Secrets and variables, Actions, Variables
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: { contents: read, pages: write, id-token: write }

@@ -34,4 +34,4 @@ Newest first. One line for each real change, with the reason.
 
 - A real phone in the hand. Only a phone sized window.
 - The translations, by somebody who speaks the language.
-- The daily job on GitHub. It is written but switched off, until the public site goes up.
+- The daily refresh on GitHub, until it has run its first morning.
