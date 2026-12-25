@@ -14,9 +14,9 @@
 <a href="https://github.com/debanjan0212/open-source-star-map/actions/workflows/site.yml"><img alt="Site" src="https://github.com/debanjan0212/open-source-star-map/actions/workflows/site.yml/badge.svg?branch=main"></a>
 </p>
 
-<a href="docs/tour.mp4"><img src="docs/img/tour.webp" width="920" alt="Someone picks film, Claude and skills, gets the best 20, and copies them as a prompt"></a>
+<a href="https://debanjan0212.github.io/open-source-star-map/tour.mp4"><img src="docs/img/tour.webp" width="920" alt="Someone picks film, Claude and skills, gets the best 20, and copies them as a prompt"></a>
 
-<sub><a href="docs/tour.mp4">▶ Watch it with sound (0:14)</a></sub>
+<sub><a href="https://debanjan0212.github.io/open-source-star-map/tour.mp4">▶ Watch it with sound (0:14)</a></sub>
 
 </div>
 
