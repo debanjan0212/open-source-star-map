@@ -1,5 +1,3 @@
-"""The six translations of the page. Edit a line here, then run: python3 tools/i18n.py
-Each line is: English | Chinese | Japanese | Korean | Spanish | French | Portuguese"""
 import json,re
 T='''Find|查找|探す|찾기|Buscar|Trouver|Encontrar
 What do you need?|你需要什么？|何が必要ですか？|무엇이 필요하세요?|¿Qué necesitas?|De quoi avez-vous besoin ?|Do que você precisa?
@@ -69,65 +67,7 @@ Tell us what you have, and get advice on what is missing.|告诉我们你有什�
 More than 20 in a download, for members.|会员一次可下载超过 20 个。|会員は 20 件より多くダウンロードできます。|회원은 한 번에 20개 넘게 받을 수 있습니다.|Más de 20 por descarga, para miembros.|Plus de 20 par téléchargement, pour les membres.|Mais de 20 por download, para membros.
 Loading the list.|正在加载列表。|リストを読み込み中。|목록을 불러오는 중입니다.|Cargando la lista.|Chargement de la liste.|Carregando a lista.
 The list did not load. Please open the page again.|列表没有加载。请重新打开页面。|リストを読み込めませんでした。もう一度開いてください。|목록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.|La lista no cargó. Abre la página otra vez.|La liste n'a pas chargé. Rouvrez la page.|A lista não carregou. Abra a página de novo.
-Above you|你的头顶|あなたの頭上|당신 머리 위|Sobre ti|Au-dessus de vous|Acima de você
-North|北|北|북|Norte|Nord|Norte
-East|东|東|동|Este|Est|Leste
-South|南|南|남|Sur|Sud|Sul
-West|西|西|서|Oeste|Ouest|Oeste
-Sets at|落下时间|沈む時刻|지는 시각|Se pone a las|Se couche à|Se põe às
-Rises at|升起时间|昇る時刻|뜨는 시각|Sale a las|Se lève à|Nasce às
-It is below your horizon now.|它现在在你的地平线以下。|いまは地平線の下にあります。|지금은 지평선 아래에 있습니다.|Ahora está bajo tu horizonte.|Il est sous votre horizon en ce moment.|Agora está abaixo do seu horizonte.
-It is up now, but the daylight hides it.|它现在在天上，但被日光遮住了。|いま空にありますが、日の光で見えません。|지금 떠 있지만 햇빛에 가려 보이지 않습니다.|Está en el cielo, pero la luz del día lo oculta.|Il est levé, mais la lumière du jour le cache.|Está no céu, mas a luz do dia o esconde.
-The real sky over your part of the world, right now. Drag to look around. Your place is guessed from your time zone, so it is close, not exact.|你所在地区此刻真实的星空。拖动可以环顾四周。位置由时区推测，接近但不精确。|あなたの地域の、いまの本当の空です。ドラッグで見回せます。場所は時間帯からの推定で、だいたいの位置です。|지금 당신 지역의 실제 하늘입니다. 끌어서 둘러보세요. 위치는 시간대로 추정한 것이라 정확하지는 않습니다.|El cielo real sobre tu zona, ahora mismo. Arrastra para mirar alrededor. Tu lugar se deduce de tu zona horaria, así que es aproximado.|Le vrai ciel au-dessus de votre région, en ce moment. Faites glisser pour regarder autour. Votre lieu est déduit du fuseau horaire, il est donc approximatif.|O céu real sobre a sua região, agora. Arraste para olhar em volta. Seu lugar é estimado pelo fuso horário, então é aproximado.
-Sky|星空|空|하늘|Cielo|Ciel|Céu
-The sky right now.|此刻的星空。|いまの空。|지금 이 순간의 하늘.|El cielo ahora mismo.|Le ciel en ce moment.|O céu agora.
-Planets|行星|惑星|행성|Planetas|Planètes|Planetas
-Near the Earth|地球附近|地球の近く|지구 근처|Cerca de la Tierra|Près de la Terre|Perto da Terra
-{b}, from the centre of the Earth|{b}，到地心的距离|{b}（地球の中心から）|{b}, 지구 중심에서|{b}, desde el centro de la Tierra|{b}, depuis le centre de la Terre|{b}, a partir do centro da Terra
 Sun|太阳|太陽|태양|Sol|Soleil|Sol
-Moon|月球|月|달|Luna|Lune|Lua
-Mercury|水星|水星|수성|Mercurio|Mercure|Mercúrio
-Venus|金星|金星|금성|Venus|Vénus|Vênus
-Mars|火星|火星|화성|Marte|Mars|Marte
-Jupiter|木星|木星|목성|Júpiter|Jupiter|Júpiter
-Saturn|土星|土星|토성|Saturno|Saturne|Saturno
-Uranus|天王星|天王星|천왕성|Urano|Uranus|Urano
-Neptune|海王星|海王星|해왕성|Neptuno|Neptune|Netuno
-Asteroid|小行星|小惑星|소행성|Asteroide|Astéroïde|Asteroide
-You are here|你在这里|あなたはここ|당신은 여기|Estás aquí|Vous êtes ici|Você está aqui
-Never look at it without proper eclipse glasses.|没有合格的日食眼镜，绝不要直视它。|専用の日食グラスなしで見ないでください。|일식용 안경 없이 절대 보지 마세요.|Nunca lo mires sin gafas de eclipse adecuadas.|Ne le regardez jamais sans lunettes d'éclipse.|Nunca olhe para ele sem óculos próprios para eclipse.
-You can see it with your eyes.|肉眼可见。|目で見えます。|맨눈으로 볼 수 있습니다.|Se ve a simple vista.|Visible à l'œil nu.|Dá para ver a olho nu.
-Too close to the Sun to see now.|现在离太阳太近，看不到。|いまは太陽に近すぎて見えません。|지금은 태양과 너무 가까워 보이지 않습니다.|Ahora está demasiado cerca del Sol para verlo.|Trop près du Soleil pour être vu en ce moment.|Agora está perto demais do Sol para ver.
-You can see it with your eyes, on a clear night.|晴朗的夜晚肉眼可见。|晴れた夜なら目で見えます。|맑은 밤에는 맨눈으로 볼 수 있습니다.|Se ve a simple vista en una noche clara.|Visible à l'œil nu par nuit claire.|Dá para ver a olho nu em uma noite limpa.
-You need binoculars or a telescope.|需要双筒望远镜或天文望远镜。|双眼鏡か望遠鏡が必要です。|쌍안경이나 망원경이 필요합니다.|Necesitas binoculares o un telescopio.|Il faut des jumelles ou un télescope.|Você precisa de binóculo ou telescópio.
-Its light took|它的光走了|光が届くまで|빛이 오는 데|Su luz tardó|Sa lumière a mis|A luz dele levou
-{x} seconds|{x} 秒|{x} 秒|{x}초|{x} segundos|{x} secondes|{x} segundos
-{x} minutes|{x} 分钟|{x} 分|{x}분|{x} minutos|{x} minutes|{x} minutos
-{x} hours|{x} 小时|{x} 時間|{x}시간|{x} horas|{x} heures|{x} horas
-Coming closer at|靠近速度|近づく速さ|다가오는 속도|Se acerca a|Se rapproche à|Aproxima-se a
-Going away at|远离速度|遠ざかる速さ|멀어지는 속도|Se aleja a|S'éloigne à|Afasta-se a
-Lit up|照亮部分|光っている部分|밝은 부분|Iluminada|Éclairée|Iluminada
-In front of|所在星座|背景の星座|배경 별자리|Delante de|Devant|Na frente de
-Every planet is where it really is now. Angles are true. Distances are squeezed to fit.|每颗行星都在它此刻的真实方位。角度真实，距离经过压缩。|惑星は今の実際の方向にあります。角度は正確、距離は縮めています。|모든 행성은 지금 실제 방향에 있습니다. 각도는 정확하고 거리는 줄였습니다.|Cada planeta está donde está de verdad ahora. Los ángulos son reales, las distancias están comprimidas.|Chaque planète est là où elle se trouve vraiment. Les angles sont exacts, les distances sont réduites.|Cada planeta está onde realmente está agora. Os ângulos são reais, as distâncias foram comprimidas.
-The Moon and passing asteroids, on their real paths. Distances are squeezed to fit.|月球和路过的小行星，沿真实轨迹。距离经过压缩。|月と通り過ぎる小惑星の実際の軌道。距離は縮めています。|달과 지나가는 소행성의 실제 경로입니다. 거리는 줄였습니다.|La Luna y los asteroides que pasan, en sus rutas reales. Las distancias están comprimidas.|La Lune et les astéroïdes de passage, sur leurs vraies trajectoires. Les distances sont réduites.|A Lua e os asteroides que passam, em suas rotas reais. As distâncias foram comprimidas.
-Coming up.|即将到来。|これから。|다가오는 일.|Próximamente.|À venir.|Em breve.
-Passing by.|正在路过。|通り過ぎるもの。|지나가는 중.|De paso.|De passage.|De passagem.
-Now|现在|いま|지금|Ahora|Maintenant|Agora
-Real asteroids on their way past us, from NASA. None of these will hit the Earth.|来自 NASA 的真实小行星，正从我们身边经过。它们都不会撞上地球。|NASA のデータによる本物の小惑星です。どれも地球には衝突しません。|NASA 자료의 실제 소행성입니다. 지구와 충돌하는 것은 없습니다.|Asteroides reales que pasan cerca, según la NASA. Ninguno chocará con la Tierra.|De vrais astéroïdes de passage, selon la NASA. Aucun ne touchera la Terre.|Asteroides reais passando por nós, segundo a NASA. Nenhum vai atingir a Terra.
-About {l} to {h} metres wide, at {v} km a second. Passes {d} km away, {x} times as far as the Moon.|直径约 {l} 至 {h} 米，每秒 {v} 公里。从 {d} 公里外经过，是月球距离的 {x} 倍。|直径およそ {l}〜{h} m、秒速 {v} km。{d} km 先を通過、月までの {x} 倍。|지름 약 {l}~{h}m, 초속 {v}km. {d}km 거리로 지나가며 달까지 거리의 {x}배입니다.|De unos {l} a {h} metros, a {v} km por segundo. Pasa a {d} km, {x} veces la distancia a la Luna.|Environ {l} à {h} mètres, à {v} km par seconde. Passe à {d} km, {x} fois la distance de la Lune.|Cerca de {l} a {h} metros, a {v} km por segundo. Passa a {d} km, {x} vezes a distância da Lua.
-New Moon|新月|新月|삭|Luna nueva|Nouvelle lune|Lua nova
-Full Moon|满月|満月|보름달|Luna llena|Pleine lune|Lua cheia
-Bright all night.|整夜明亮。|一晩中明るい。|밤새 밝습니다.|Brilla toda la noche.|Lumineuse toute la nuit.|Brilha a noite toda.
-The darkest nights. Best for stars.|最暗的夜晚，最适合看星星。|いちばん暗い夜。星を見るのに最適。|가장 어두운 밤. 별 보기에 가장 좋습니다.|Las noches más oscuras. Ideales para ver estrellas.|Les nuits les plus sombres. Idéal pour les étoiles.|As noites mais escuras. Ótimas para ver estrelas.
-Total eclipse of the Sun|日全食|皆既日食|개기일식|Eclipse total de Sol|Éclipse totale de Soleil|Eclipse total do Sol
-Ring eclipse of the Sun|日环食|金環日食|금환일식|Eclipse anular de Sol|Éclipse annulaire de Soleil|Eclipse anular do Sol
-Faint eclipse of the Moon|半影月食|半影月食|반영월식|Eclipse penumbral de Luna|Éclipse de Lune par la pénombre|Eclipse penumbral da Lua
-{b} at its closest and brightest|{b} 最近也最亮|{b} が最も近く明るい|{b}이 가장 가깝고 밝을 때|{b}, más cerca y más brillante|{b} au plus près et au plus brillant|{b} mais perto e mais brilhante
-It rises at sunset and stays up all night.|日落时升起，整夜可见。|日没ごろ昇り、一晩中見えます。|해 질 때 떠서 밤새 보입니다.|Sale al atardecer y se ve toda la noche.|Elle se lève au coucher du Soleil et reste visible toute la nuit.|Nasce ao pôr do sol e fica a noite toda.
-{s}, shooting stars|{s} 流星雨|{s} 流星群|{s} 유성우|{s}, estrellas fugaces|{s}, étoiles filantes|{s}, estrelas cadentes
-Falling now, till {d}.|正在进行，到 {d} 为止。|いま流れています。{d} まで。|지금 떨어지는 중, {d}까지.|Cayendo ahora, hasta el {d}.|En ce moment, jusqu'au {d}.|Caindo agora, até {d}.
-Peak night. Go somewhere dark.|极大之夜，去黑暗的地方看。|ピークの夜。暗い場所へ。|절정의 밤. 어두운 곳으로 가세요.|La mejor noche. Busca un lugar oscuro.|La meilleure nuit. Allez dans un endroit sombre.|A melhor noite. Vá a um lugar escuro.
-Nothing close in the next few weeks.|未来几周没有近距离经过的。|この先数週間、近づくものはありません。|앞으로 몇 주 동안 가까이 오는 것이 없습니다.|Nada cercano en las próximas semanas.|Rien de proche dans les prochaines semaines.|Nada próximo nas próximas semanas.
 World|世界|世界|세계|Mundo|Monde|Mundo
 New|最新|新着|신규|Nuevo|Nouveau|Novo
 Run|运行|実行|실행|Usar|Lancer|Usar
@@ -154,7 +94,6 @@ AI models|AI 模型|AI モデル|AI 모델|Modelos de IA|Modèles IA|Modelos de 
 New this month|本月新增|今月の新着|이달의 신규|Nuevo este mes|Nouveau ce mois-ci|Novo este mês
 Dev tools|开发工具|開発ツール|개발 도구|Herramientas|Outils de dev|Ferramentas
 Infra|基础设施|インフラ|인프라|Infraestructura|Infra|Infraestrutura
-Disaster recovery|灾难恢复|災害復旧|재해 복구|Recuperación ante desastres|Reprise après sinistre|Recuperação de desastres
 Or search {n} projects|或搜索 {n} 个项目|または {n} 件から検索|또는 프로젝트 {n}개 검색|O busca entre {n} proyectos|Ou cherchez parmi {n} projets|Ou busque em {n} projetos
 stars|星|スター|별|estrellas|étoiles|estrelas
 a day|每天|1日あたり|하루|al día|par jour|por dia
@@ -191,21 +130,6 @@ Tokens read in each run|每次读取的 token|1 回で読むトークン|실행�
 Tokens written in each run|每次写出的 token|1 回で書くトークン|실행당 쓰는 토큰|Tokens escritos por uso|Tokens écrits par exécution|Tokens escritos por uso
 Repeated text served from cache|来自缓存的重复文本|キャッシュから使う文章|캐시에서 재사용하는 글|Texto repetido desde la caché|Texte répété servi par le cache|Texto repetido vindo do cache
 Free|免费|無料|무료|Gratis|Gratuit|Grátis
-Switch off a cloud.|关掉一朵云。|クラウドを止める。|클라우드를 꺼 보세요.|Apaga una nube.|Éteignez un cloud.|Desligue uma nuvem.
-Switch off {c}|关掉 {c}|{c} を止める|{c} 끄기|Apagar {c}|Éteindre {c}|Desligar {c}
-Bring it back|恢复|復旧する|되살리기|Recuperarla|La rallumer|Trazer de volta
-Home|主站|メイン|기본|Principal|Principal|Principal
-Backup|备用|予備|백업|Respaldo|Secours|Reserva
-Plan|方案|方法|계획|Plan|Plan|Plano
-Backup and restore|备份与恢复|バックアップと復元|백업 후 복원|Copia y restauración|Sauvegarde et restauration|Backup e restauração
-Pilot light|最小待机|パイロットライト|파일럿 라이트|Luz piloto|Veilleuse|Luz piloto
-Warm standby|热备|ウォームスタンバイ|웜 스탠바이|Espera activa|Secours à chaud|Espera ativa
-Active on both|双活|両方で稼働|양쪽 모두 가동|Activo en ambas|Actif des deux côtés|Ativo nas duas
-Back in|恢复时间|復旧まで|복구 시간|Vuelve en|De retour en|Volta em
-Data you may lose|可能丢失的数据|失う可能性のあるデータ|잃을 수 있는 데이터|Datos que puedes perder|Données à perdre|Dados que pode perder
-Running cost|运行成本|運用費|운영 비용|Coste de uso|Coût d'usage|Custo de uso
-This is a walk-through, not a live system. The places are examples.|这是演示，不是真实系统。地点仅为示例。|これは説明用で、実際のシステムではありません。場所は例です。|이것은 설명용이며 실제 시스템이 아닙니다. 장소는 예시입니다.|Es una demostración, no un sistema real. Los lugares son ejemplos.|C'est une démonstration, pas un système réel. Les lieux sont des exemples.|É uma demonstração, não um sistema real. Os lugares são exemplos.
-The free tools that do it.|做到这些的免费工具。|それを実現する無料ツール。|이를 해내는 무료 도구.|Las herramientas libres que lo hacen.|Les outils libres qui le font.|As ferramentas livres que fazem isso.
 people on GitHub say they live here|位 GitHub 用户说自己住在这里|人が GitHub でここに住むと書いています|명이 GitHub에서 이곳에 산다고 적었습니다|personas en GitHub dicen vivir aquí|personnes sur GitHub disent vivre ici|pessoas no GitHub dizem morar aqui
 What they write most|他们最常写的语言|よく書く言語|가장 많이 쓰는 언어|Lo que más escriben|Ce qu'ils écrivent le plus|O que mais escrevem
 Teams here that people follow|当地受关注的团队|注目されるチーム|주목받는 팀|Equipos de aquí con seguidores|Équipes suivies ici|Times daqui com seguidores

@@ -18,9 +18,11 @@ So the idea was one place where the link is open, the tool is explained in one l
 
 **The wrong São Paulo.** The map we found was the whole region, with 43 other towns. The same mistake was there in ten more cities. We noticed only because I said São Paulo looks ugly.
 
-**Three sounds.** The first was a hum with wind, and it was like wind hitting an asbestos roof. The second was a tick, and it was like somebody playing a drum. The third was my own pick, but we had cleaned it so much that it was not the same sound any more. The one you hear now is the original file, untouched.
+**Three sounds.** The first was a hum with wind, and it was like wind hitting an asbestos roof. The second was a tick, and it was like somebody playing a drum. The third was my own pick, but we had cleaned it so much that it was not the same sound any more. Then I put the original file back.
 
-**The lag.** That sound has a quiet quarter of a second at the start. So it always felt late. We now start it from the part you can hear.
+**And then no sound.** On a long swipe it played three or four times. I had asked for one swipe, one sound. We spent hours on it, and in the end I said remove it. The page is better quiet.
+
+**The sky and the cloud failure page.** Both looked good. Neither helped anybody find a project. Gone.
 
 **The shop.** The first reel plan had a phone stand and a small online shop. It worked, and it was the wrong story. I did not start this to sell a phone stand. I started it because good work is out there and people cannot find it. So the finder came in: tell it your work, your AI and the kind, and it gives you the best 20.
 
@@ -28,7 +30,7 @@ So the idea was one place where the link is open, the tool is explained in one l
 
 - Say what you like, not only what you hate. "Like a flight tracker" was worth more than ten complaints.
 - Test the boring way too. The page worked from the button and did nothing when you tapped the city on the globe. Nobody would have told us. They would just have left.
-- Match the real thing. The planets are worked out on your own device, and we checked them against NASA before showing them.
+- Ask of every page: does this help somebody find a project? If not, take it out, even if it looks good.
 - Write down what you did not test. It is written in the README, near the top.
 
 ## The rules we kept
