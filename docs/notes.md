@@ -4,6 +4,9 @@ Newest first. One line for each real change, with the reason.
 
 ## 26 December 2026
 
+- **The finder.** Pick your work, your AI and the kind, get the best 20 out of about 2,700 projects. Links, a ready prompt, CSV and a saved list. Downloads stop at 20. The whole list can still be seen on the page.
+- How best is decided: stars, changed in the last 60 days, a clear licence, and made for the AI you picked. Archived projects, bots that fake likes and break-in tools are left out.
+- Until 1 January 2027 the public address shows only a coming soon page. It changes by itself on the first morning run that day.
 - Scroll sound is now the original "Soft Luxury Air Whoosh 1", unchanged. One scroll, one sound, up and down, mouse and touch, on every page. Measured delay: 0 to 2 milliseconds.
 - New view, "Above you". The real sky over your part of the world, with star names and constellations. Drag to look around.
 - The Earth opens on your side of the world. Morning there means morning here. Your place is guessed from the time zone, and no location is asked for.
@@ -32,6 +35,7 @@ Newest first. One line for each real change, with the reason.
 
 ## Not checked yet
 
+- The projects in the finder. They are sorted, not tested.
 - A real phone in the hand. Only a phone sized window.
 - The translations, by somebody who speaks the language.
 - The daily refresh on GitHub, until it has run its first morning.

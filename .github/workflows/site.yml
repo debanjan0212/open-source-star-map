@@ -10,7 +10,7 @@ jobs:
   site:
     if: vars.SITE == 'on' # set SITE to on in Settings, Secrets and variables, Actions, Variables
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     permissions: { contents: read, pages: write, id-token: write }
     environment: { name: github-pages, url: "${{ steps.up.outputs.page_url }}" }
     steps:
@@ -21,7 +21,7 @@ jobs:
       - name: Start from the numbers that are live now, so history is kept
         env: { LIVE: "${{ steps.pages.outputs.base_url }}" }
         run: |
-          for f in data.json sky.json; do
+          for f in data.json sky.json find.json; do
             if curl -fsSL -m 30 "$LIVE/$f" -o /tmp/$f && python3 -m json.tool /tmp/$f >/dev/null; then cp /tmp/$f site/$f; fi
           done
       - name: Fresh numbers. If a source is down, the old file stays
@@ -30,6 +30,9 @@ jobs:
         run: |
           python3 tools/collect.py site/data.json /tmp/new.json && mv /tmp/new.json site/data.json || echo "::warning::GitHub numbers not updated"
           python3 tools/nasa.py /tmp/sky_new.json && mv /tmp/sky_new.json site/sky.json || echo "::warning::NASA numbers not updated"
+          python3 tools/find.py /tmp/find.json && mv /tmp/find.json site/find.json || echo "::warning::Finder list not updated"
+      - name: Until 1 January 2027 show only the coming soon page
+        run: if [[ "$(date -u +%F)" < "2027-01-01" ]]; then cp site/soon.html site/index.html; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with: { path: site }
       - id: up
