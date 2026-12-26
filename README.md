@@ -26,10 +26,9 @@ This is the other way. The link is right there. Open it, try it, close it.
 
 ## How to use it
 
-1. **Pick your work.** 26 kinds, from film and factory to health, law and space.
-2. **Pick your AI.** Claude, Codex, Cursor, Gemini, or none.
-3. **Pick the kind.** Skills, MCP servers, agents, rules, or full apps.
-4. **Take the best 20.** Open the links, copy them as a prompt for your AI, download a CSV, or save them. You can look at the whole list too.
+1. **Say what you need.** "I run a small shop. I need bills and stock." You get five tools, with links.
+2. **Or use the filters.** 26 kinds of work, your AI, and the kind: skills, MCP servers, agents, rules or full apps.
+3. **Take the list.** Open the links, copy them as a prompt for your AI, download a CSV, or save them.
 
 Already have some? Paste their names and it skips them.
 

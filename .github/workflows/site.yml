@@ -18,11 +18,11 @@ jobs:
         with: { persist-credentials: false }
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-      - name: Start from the numbers that are live now, so history is kept
+      - name: Start from the numbers that are live now, if they are newer, so history is kept
         env: { LIVE: "${{ steps.pages.outputs.base_url }}" }
         run: |
           for f in data.json find.json; do
-            if curl -fsSL -m 30 "$LIVE/$f" -o /tmp/$f && python3 -m json.tool /tmp/$f >/dev/null; then cp /tmp/$f site/$f; fi
+            if curl -fsSL -m 30 "$LIVE/$f" -o /tmp/$f && python3 -c "import json,sys; new,old=(json.load(open(p))['at'] for p in sys.argv[1:]); sys.exit(new<=old)" /tmp/$f site/$f; then cp /tmp/$f site/$f; fi
           done
       - name: Fresh numbers. If a source is down, the old file stays
         if: github.event_name != 'push'

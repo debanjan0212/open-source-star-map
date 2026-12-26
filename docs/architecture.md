@@ -41,7 +41,7 @@ flowchart LR
   t["The clock"] --> a["Where the Sun is<br/>worked out from date and time"]
   a --> e["The Earth<br/>three.js"]
   d["data.json"] --> l["Lists and bundles"]
-  q["find.json"] --> r["The finder<br/>work, AI, kind"]
+  q["find.json"] --> r["The finder<br/>your own words, or filters"]
   r --> o["Links, prompt, CSV, saved list"]
   d --> e
   m["maps.json"] --> k["City map<br/>drawn on a canvas"]

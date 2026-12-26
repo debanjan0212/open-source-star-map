@@ -1,11 +1,26 @@
 import json,re
 T='''Find|查找|探す|찾기|Buscar|Trouver|Encontrar
 What do you need?|你需要什么？|何が必要ですか？|무엇이 필요하세요?|¿Qué necesitas?|De quoi avez-vous besoin ?|Do que você precisa?
-Pick your work, your AI and the kind. The links are right here. No comment, no DM, no email.|选择你的工作、你的 AI 和类型。链接就在这里。不用评论，不用私信，不用邮箱。|仕事、使っている AI、種類を選んでください。リンクはここにあります。コメントも DM もメールも不要です。|하는 일, 쓰는 AI, 종류를 고르세요. 링크는 바로 여기 있습니다. 댓글도 DM도 이메일도 필요 없습니다.|Elige tu trabajo, tu IA y el tipo. Los enlaces están aquí. Sin comentarios, sin mensajes, sin correo.|Choisissez votre travail, votre IA et le type. Les liens sont ici. Pas de commentaire, pas de message, pas d'e-mail.|Escolha seu trabalho, sua IA e o tipo. Os links estão aqui. Sem comentário, sem DM, sem e-mail.
+Say it in your own words, like you would tell a friend. The links are right here. No comment, no DM, no email.|像跟朋友聊天一样，用自己的话说。链接就在这里。不用评论，不用私信，不用邮箱。|友だちに話すように、自分の言葉で書いてください。リンクはここにあります。コメントも DM もメールも不要です。|친구에게 말하듯 편하게 적으세요. 링크는 바로 여기 있습니다. 댓글도 DM도 이메일도 필요 없습니다.|Dilo con tus palabras, como a un amigo. Los enlaces están aquí. Sin comentarios, sin mensajes, sin correo.|Dites-le avec vos mots, comme à un ami. Les liens sont ici. Pas de commentaire, pas de message, pas d'e-mail.|Diga com suas palavras, como a um amigo. Os links estão aqui. Sem comentário, sem DM, sem e-mail.
+Works best in English. What you type stays in your browser.|目前英文效果最好。你输入的内容只留在你的浏览器里。|今は英語がいちばん正確です。入力した内容はブラウザの外に出ません。|지금은 영어가 가장 잘 됩니다. 입력한 내용은 브라우저 밖으로 나가지 않습니다.|Funciona mejor en inglés. Lo que escribes se queda en tu navegador.|Fonctionne mieux en anglais. Ce que vous tapez reste dans votre navigateur.|Funciona melhor em inglês. O que você digita fica no seu navegador.
+Or use the filters.|或者使用筛选。|または絞り込みを使う。|또는 필터를 쓰세요.|O usa los filtros.|Ou utilisez les filtres.|Ou use os filtros.
+You said {w}|你提到 {w}|あなたの言葉 {w}|입력한 말 {w}|Dijiste {w}|Vous avez dit {w}|Você disse {w}
+Fits {w}|适合{w}|{w} に合う|{w}에 맞음|Sirve para {w}|Convient à {w}|Serve para {w}
+Nothing close to that. Try simpler words, like invoice or photo.|没有找到接近的。试试更简单的词，例如 invoice 或 photo。|近いものがありません。invoice や photo のような簡単な言葉で試してください。|비슷한 것이 없습니다. invoice나 photo처럼 쉬운 단어로 해보세요.|No hay nada parecido. Prueba palabras más simples, como invoice o photo.|Rien d'approchant. Essayez des mots plus simples, comme invoice ou photo.|Nada parecido. Tente palavras mais simples, como invoice ou photo.
+Rising or going quiet?|在上升，还是在沉寂？|伸びている？静かになった？|뜨는 중, 아니면 조용해지는 중?|¿Subiendo o apagándose?|En hausse ou en sommeil ?|Subindo ou parando?
+Clear|清除|消す|지우기|Borrar|Effacer|Limpar
+Rising|上升中|上昇中|상승 중|Subiendo|En hausse|Subindo
+Going quiet|渐渐沉寂|静かになった|조용해지는 중|Apagándose|En sommeil|Parando
+Quiet means no new code for six months, or closed by its maker. Some are simply finished, so quiet is not always bad.|沉寂是指六个月没有新代码，或者作者已关闭。有些只是已经完成，所以沉寂不一定是坏事。|静かとは、6 か月新しいコードがないか、作者が終了したという意味です。完成しただけのものもあるので、悪いとは限りません。|조용하다는 것은 6개월 동안 새 코드가 없거나 만든 이가 닫았다는 뜻입니다. 그냥 완성된 것도 있으니 꼭 나쁜 것은 아닙니다.|Apagado significa seis meses sin código nuevo, o cerrado por su autor. Algunos simplemente están terminados, así que no siempre es malo.|En sommeil veut dire six mois sans nouveau code, ou fermé par son auteur. Certains sont simplement finis, ce n'est donc pas toujours mauvais.|Parado quer dizer seis meses sem código novo, ou fechado pelo autor. Alguns só estão prontos, então nem sempre é ruim.
+Stars gained since {d}|自 {d} 以来增加的星标|{d} からの増加スター|{d} 이후 늘어난 스타|Estrellas ganadas desde el {d}|Étoiles gagnées depuis le {d}|Estrelas ganhas desde {d}
+Big names, by stars|知名项目，按星标排序|有名なもの、スター順|유명한 프로젝트, 스타 순|Los más conocidos, por estrellas|Les plus connus, par étoiles|Os mais conhecidos, por estrelas
+Closed|已关闭|終了|종료|Cerrado|Fermé|Fechado
+by its maker|由作者关闭|作者による|만든 이가 닫음|por su autor|par son auteur|pelo autor
+{n} months|{n} 个月|{n} か月|{n}개월|{n} meses|{n} mois|{n} meses
+with no new code|没有新代码|新しいコードなし|새 코드 없음|sin código nuevo|sans nouveau code|sem código novo
 My work|我的工作|私の仕事|내 일|Mi trabajo|Mon travail|Meu trabalho
 I use|我使用|使っている AI|내가 쓰는 AI|Uso|J'utilise|Eu uso
 I want|我想要|ほしいもの|원하는 것|Quiero|Je veux|Eu quero
-Or type a word, like invoice|或输入一个词，例如 invoice|または単語を入力。例 invoice|또는 단어를 입력하세요. 예: invoice|O escribe una palabra, como invoice|Ou tapez un mot, comme invoice|Ou digite uma palavra, como invoice
 Social media|社交媒体|SNS|소셜 미디어|Redes sociales|Réseaux sociaux|Redes sociais
 YouTube and video|YouTube 和视频|YouTube と動画|유튜브와 영상|YouTube y video|YouTube et vidéo|YouTube e vídeo
 Film|电影|映画|영화|Cine|Cinéma|Cinema
@@ -62,7 +77,6 @@ Run this, then paste the answer below. It stays in your browser.|运行这个，
 Or take a ready bundle.|或者直接用现成的组合。|または、できあいのセットを。|아니면 준비된 묶음을 고르세요.|O toma un paquete listo.|Ou prenez un lot tout prêt.|Ou pegue um pacote pronto.
 Coming next.|接下来。|これから。|다음에 나올 것.|Lo que viene.|Bientôt.|Em breve.
 Sign in with Google, GitHub or Outlook, and keep your lists on every device.|用 Google、GitHub 或 Outlook 登录，在所有设备上保留你的列表。|Google、GitHub、Outlook でログインし、どの端末でもリストを使えます。|Google, GitHub, Outlook으로 로그인해 모든 기기에서 목록을 볼 수 있습니다.|Entra con Google, GitHub u Outlook y ten tus listas en todos tus equipos.|Connexion avec Google, GitHub ou Outlook, et vos listes sur tous vos appareils.|Entre com Google, GitHub ou Outlook e tenha suas listas em todos os aparelhos.
-Search in your own words, not only by filters.|用自己的话搜索，而不仅仅是筛选。|フィルターだけでなく、自分の言葉で検索。|필터만이 아니라 내 말로 검색.|Busca con tus propias palabras, no solo con filtros.|Cherchez avec vos mots, pas seulement avec des filtres.|Busque com suas palavras, não só com filtros.
 Tell us what you have, and get advice on what is missing.|告诉我们你有什么，我们建议你还缺什么。|持っているものを教えると、足りないものを提案します。|가진 것을 알려 주면 부족한 것을 추천합니다.|Dinos qué tienes y te decimos qué falta.|Dites-nous ce que vous avez, nous dirons ce qui manque.|Diga o que você tem e receba dicas do que falta.
 More than 20 in a download, for members.|会员一次可下载超过 20 个。|会員は 20 件より多くダウンロードできます。|회원은 한 번에 20개 넘게 받을 수 있습니다.|Más de 20 por descarga, para miembros.|Plus de 20 par téléchargement, pour les membres.|Mais de 20 por download, para membros.
 Loading the list.|正在加载列表。|リストを読み込み中。|목록을 불러오는 중입니다.|Cargando la lista.|Chargement de la liste.|Carregando a lista.
@@ -76,7 +90,7 @@ Close|关闭|閉じる|닫기|Cerrar|Fermer|Fechar
 Next|下一个|次へ|다음|Siguiente|Suivant|Próximo
 The world is building.|世界正在创造。|世界は、つくっている。|세계가 만들고 있다.|El mundo está creando.|Le monde construit.|O mundo está criando.
 Every morning this finds the free software that is taking off, and shows you how to run it.|每天早上，这里会找出正在走红的免费软件，并告诉你怎么运行。|毎朝、伸びている無料ソフトを見つけて、動かし方を紹介します。|매일 아침 뜨고 있는 무료 소프트웨어를 찾아 실행 방법을 알려 줍니다.|Cada mañana encuentra el software libre que está despegando y te muestra cómo usarlo.|Chaque matin, ce site repère les logiciels libres qui décollent et vous montre comment les lancer.|Toda manhã, encontra o software livre que está decolando e mostra como usar.
-Pick your goal|选择你的目标|目的を選ぶ|목표 고르기|Elige tu meta|Choisir un objectif|Escolha seu objetivo
+Say what you need|说出你的需要|必要なことを書く|필요한 것 말하기|Di qué necesitas|Dites ce qu'il vous faut|Diga o que precisa
 Fly to India|飞往印度|インドへ飛ぶ|인도로 가기|Volar a la India|Voler vers l'Inde|Voar para a Índia
 Rising fastest now. Counted {w}, India time.|当前上升最快。统计于 {w}，印度时间。|いま最も伸びているもの。集計 {w}（インド時間）。|지금 가장 빠르게 오르는 중. 집계 {w}, 인도 시간.|Lo que más sube ahora. Contado el {w}, hora de India.|Ce qui monte le plus vite. Compté le {w}, heure de l'Inde.|O que mais sobe agora. Contado em {w}, horário da Índia.
 {c} has the most developers.|{c} 的开发者最多。|{c} は開発者が最多。|{c}, 개발자가 가장 많은 도시.|{c} tiene más programadores.|{c} compte le plus de développeurs.|{c} tem mais programadores.

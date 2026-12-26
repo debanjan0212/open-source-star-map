@@ -4,6 +4,10 @@ Newest first. One line for each real change, with the reason.
 
 ## 26 December 2026
 
+- **Say it in your own words.** "I am a wedding photographer. I want to edit faster." gives five tools with links. It matches words and a small list of jobs and similar words. It is not an AI, it works in your browser, and nothing you type is sent anywhere. English works best. `node tools/ask_test.js` checks 40 sentences. It is weak on some, a restaurant that wants online orders is one.
+- **Rising or going quiet.** Stars gained in the last seven days on one side, and on the other side big projects closed by their makers or with no new code for six months. Star history starts on 25 December, so the first full week is on 1 January.
+- **More than 80 fake pages removed from the finder.** They copied paid Windows software, each had around 400 stars, and not one had a fork. They were in the list for one day, while the public address showed only the coming soon page. The list now drops anything whose forks are under half a percent of its stars. A few honest projects may go with them.
+- **Famous tools added by hand.** OBS, darktable, Ollama and about 100 more. The searches had missed them.
 - **New look.** A classy headline font, and one word in each headline written by hand. The Earth now keeps turning.
 - **No empty gaps.** The first screen has work buttons, real counts and the five fastest new projects. "Bengaluru leads" now says what it means: it has the most developers, with the top ten cities beside it.
 - **The coming soon page** has the live Earth, a better countdown and what you will get.
