@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Open source star map, 1 January</title><meta name="description" content="Find the right free tool for your work, with the real link. Opens 1 January 2027.">
+<title>Open source star map, 1 January</title><script>
+// 12 midnight in India, wherever the visitor is. From then on this page hands over to the full one by itself
+const end=Date.parse('2027-01-01T00:00:00+05:30');let gone;
+function handOver(){if(!gone&&Date.now()>=end){gone=true;location.replace('app.html')}return gone}
+handOver();
+</script><meta name="description" content="Find the right free tool for your work, with the real link. Opens 1 January 2027.">
 <style>
 @font-face{font-family:Bodoni;font-weight:400 900;src:url(fonts/bodoni.woff2) format("woff2")}@font-face{font-family:Hand;src:url(fonts/windsong.woff2) format("woff2")}@font-face{font-family:Mona;font-weight:200 900;src:url(fonts/mona.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#ffc681;--line:rgba(255,255,255,.2)}*{box-sizing:border-box;margin:0;min-width:0}
@@ -18,7 +23,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;fo
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}h1{font-size:min(17vw,14svh)}#c{justify-content:space-between}.when{text-align:left}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.now{grid-template-columns:repeat(5,58vw);overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}}
 </style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
 <main><div class="top"><div><h1>The <i>link</i><br>is coming.</h1><p>Pick your work. Get the right free tools, with the real links. No comment, no DM, no email.</p></div>
-<div><div id="c" role="timer" aria-label="Time left"></div><div class="when">Opens on 1 January 2027, in the morning, India time.</div></div></div>
+<div><div id="c" role="timer" aria-label="Time left"></div><div class="when">Opens at 12 midnight on 1 January 2027, India time.</div></div></div>
 <div class="what"><div><b>Pick your work</b><span>26 kinds. Film, health, law, factory, space, coding and more.</span></div><div><b>Pick your AI</b><span>Claude, Codex, Cursor, Gemini, or none at all.</span></div><div><b>Get the best 20</b><span>Real links to GitHub, with stars, licence and last change.</span></div><div><b>Take it your way</b><span>Copy it as a prompt, download a CSV, or save your list.</span></div></div>
 <div id="nw" hidden><h2>Rising fastest today</h2><div class="now" id="now"></div></div>
 <footer><span>30 cities. 7 languages. Free and open source.</span><a href="https://github.com/debanjan0212/open-source-star-map">See it being built on GitHub</a></footer><small id="when" hidden></small></main>
@@ -99,9 +104,8 @@ return api})();
 
 
 if(E.high)document.body.classList.add('live');
-// opens with the first morning run of 1 January
-const end=Date.parse('2027-01-01T05:41:00+05:30'),L=['days','hours','minutes','seconds'],mx=[7,24,60,60];$('c').innerHTML=L.map(x=>`<div><b></b><small>${x}</small><svg viewBox="0 0 100 2" preserveAspectRatio="none"><path d="M0 1H100" stroke="#fff3" stroke-width="2"/><path class="g" d="M0 1H100" stroke="#ffc681" stroke-width="2" pathLength="1" stroke-dasharray="1"/></svg></div>`).join('');
-const bs=$('c').querySelectorAll('b'),gs=$('c').querySelectorAll('.g'),tick=()=>{const s=Math.max(0,Math.floor((end-Date.now())/1e3)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];v.forEach((x,i)=>{const t=String(x).padStart(2,'0');if(bs[i].textContent!==t){bs[i].textContent=t;gs[i].setAttribute('stroke-dashoffset',1-Math.min(1,x/mx[i]));if(!still)bs[i].animate([{opacity:.2,transform:'translateY(-.14em)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}})};tick();setInterval(tick,1000);
+const L=['days','hours','minutes','seconds'],mx=[7,24,60,60];$('c').innerHTML=L.map(x=>`<div><b></b><small>${x}</small><svg viewBox="0 0 100 2" preserveAspectRatio="none"><path d="M0 1H100" stroke="#fff3" stroke-width="2"/><path class="g" d="M0 1H100" stroke="#ffc681" stroke-width="2" pathLength="1" stroke-dasharray="1"/></svg></div>`).join('');
+const bs=$('c').querySelectorAll('b'),gs=$('c').querySelectorAll('.g'),tick=()=>{if(handOver())return;const s=Math.max(0,Math.floor((end-Date.now())/1e3)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];v.forEach((x,i)=>{const t=String(x).padStart(2,'0');if(bs[i].textContent!==t){bs[i].textContent=t;gs[i].setAttribute('stroke-dashoffset',1-Math.min(1,x/mx[i]));if(!still)bs[i].animate([{opacity:.2,transform:'translateY(-.14em)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}})};tick();setInterval(tick,1000);
 fetch('data.json').then(r=>r.json()).then(D=>{const day=new Date(D.at.slice(0,10));$('now').innerHTML=D.repos.filter(r=>r.g==='new'&&(day-new Date(r.c))/864e5>=3).sort((a,b)=>b.v-a.v).slice(0,5).map(r=>`<a href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener"><em>+${n(r.v)} stars a day</em><b>${esc(r.n.split('/')[1])}</b><span>${esc(D.say?.[r.n]||r.d||'')}</span></a>`).join('');$('nw').hidden=false}).catch(()=>{});
 }
 </script></body></html>

@@ -11,7 +11,7 @@ Newest first. One line for each real change, with the reason.
 - **Took out the Sky page and the DR page.** This is a place to find projects. Those two did not help anybody find one. The page is lighter too.
 - **The finder.** Pick your work, your AI and the kind, get the best 20 out of about 2,700 projects. Links, a ready prompt, CSV and a saved list. Downloads stop at 20. The whole list can still be seen on the page.
 - How best is decided: stars, changed in the last 60 days, a clear licence, and made for the AI you picked. Archived projects, bots that fake likes and break-in tools are left out.
-- Until 1 January 2027 the public address shows only a coming soon page. It changes by itself on the first morning run that day.
+- Until 1 January 2027 the public address shows only a coming soon page. At 12 midnight India time it opens the full page by itself. It does not wait for the morning run, because on 26 December GitHub started that run five and a half hours late.
 - (Taken out later the same day) Scroll sound is now the original "Soft Luxury Air Whoosh 1", unchanged. One scroll, one sound, up and down, mouse and touch, on every page. Measured delay: 0 to 2 milliseconds.
 - (Taken out later the same day) New view, "Above you". The real sky over your part of the world, with star names and constellations. Drag to look around.
 - The Earth opens on your side of the world. Morning there means morning here. Your place is guessed from the time zone, and no location is asked for.

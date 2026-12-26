@@ -30,8 +30,12 @@ jobs:
         run: |
           python3 tools/collect.py site/data.json /tmp/new.json && mv /tmp/new.json site/data.json || echo "::warning::GitHub numbers not updated"
           python3 tools/find.py /tmp/find.json && mv /tmp/find.json site/find.json || echo "::warning::Finder list not updated"
-      - name: Until 1 January 2027 show only the coming soon page
-        run: if [[ "$(date -u +%F)" < "2027-01-01" ]]; then cp site/soon.html site/index.html; fi
+      # The full page is always there as app.html, and the coming soon page moves to it at 12 midnight India time.
+      # So the opening does not wait for this run, which GitHub can start hours late.
+      - name: Until 1 January 2027 the front page is the coming soon page
+        run: |
+          cp site/index.html site/app.html
+          if [[ "$(TZ=Asia/Kolkata date +%F)" < "2027-01-01" ]]; then cp site/soon.html site/index.html; fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with: { path: site }
       - id: up
