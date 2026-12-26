@@ -72,21 +72,28 @@ World|世界|世界|세계|Mundo|Monde|Mundo
 New|最新|新着|신규|Nuevo|Nouveau|Novo
 Run|运行|実行|실행|Usar|Lancer|Usar
 Cost|费用|費用|비용|Coste|Coût|Custo
-DR|灾备|障害対策|재해 복구|DR|DR|DR
 Close|关闭|閉じる|닫기|Cerrar|Fermer|Fechar
 Next|下一个|次へ|다음|Siguiente|Suivant|Próximo
 The world is building.|世界正在创造。|世界は、つくっている。|세계가 만들고 있다.|El mundo está creando.|Le monde construit.|O mundo está criando.
 Every morning this finds the free software that is taking off, and shows you how to run it.|每天早上，这里会找出正在走红的免费软件，并告诉你怎么运行。|毎朝、伸びている無料ソフトを見つけて、動かし方を紹介します。|매일 아침 뜨고 있는 무료 소프트웨어를 찾아 실행 방법을 알려 줍니다.|Cada mañana encuentra el software libre que está despegando y te muestra cómo usarlo.|Chaque matin, ce site repère les logiciels libres qui décollent et vous montre comment les lancer.|Toda manhã, encontra o software livre que está decolando e mostra como usar.
 Pick your goal|选择你的目标|目的を選ぶ|목표 고르기|Elige tu meta|Choisir un objectif|Escolha seu objetivo
 Fly to India|飞往印度|インドへ飛ぶ|인도로 가기|Volar a la India|Voler vers l'Inde|Voar para a Índia
-{s} stars across {p} projects. Counted {w}, India time.|{p} 个项目共 {s} 颗星。统计于印度时间 {w}。|{p} 件のプロジェクトに {s} のスター。集計はインド時間 {w}。|프로젝트 {p}개, 별 {s}개. 인도 시간 {w} 집계.|{s} estrellas en {p} proyectos. Contadas el {w}, hora de la India.|{s} étoiles sur {p} projets. Compté le {w}, heure de l'Inde.|{s} estrelas em {p} projetos. Contadas em {w}, hora da Índia.
-{c} leads.|{c} 领先。|{c} が首位。|{c} 1위.|{c} lidera.|{c} en tête.|{c} lidera.
+Rising fastest now. Counted {w}, India time.|当前上升最快。统计于 {w}，印度时间。|いま最も伸びているもの。集計 {w}（インド時間）。|지금 가장 빠르게 오르는 중. 집계 {w}, 인도 시간.|Lo que más sube ahora. Contado el {w}, hora de India.|Ce qui monte le plus vite. Compté le {w}, heure de l'Inde.|O que mais sobe agora. Contado em {w}, horário da Índia.
+{c} has the most developers.|{c} 的开发者最多。|{c} は開発者が最多。|{c}, 개발자가 가장 많은 도시.|{c} tiene más programadores.|{c} compte le plus de développeurs.|{c} tem mais programadores.
+{c} is number {n}.|{c} 排名第 {n}。|{c} は {n} 位。|{c}, {n}위.|{c} es la número {n}.|{c} est numéro {n}.|{c} é a número {n}.
+What do you work on?|你做什么工作？|お仕事は？|어떤 일을 하세요?|¿En qué trabajas?|Dans quoi travaillez-vous ?|Em que você trabalha?
+Stars counted this morning|今早统计的星标|今朝数えたスター|오늘 아침에 센 별|Estrellas contadas esta mañana|Étoiles comptées ce matin|Estrelas contadas hoje cedo
+Free projects to pick from|可挑选的免费项目|選べる無料プロジェクト|고를 수 있는 무료 프로젝트|Proyectos gratis para elegir|Projets gratuits au choix|Projetos grátis para escolher
+Kinds of work|工作类型|仕事の種類|일의 종류|Tipos de trabajo|Types de métiers|Tipos de trabalho
+Cities on the map|地图上的城市|地図にある都市|지도에 있는 도시|Ciudades en el mapa|Villes sur la carte|Cidades no mapa
+Developers by city|各城市开发者|都市ごとの開発者|도시별 개발자|Programadores por ciudad|Développeurs par ville|Programadores por cidade
+{n} stars a day|每天 {n} 颗星|1 日 {n} スター|하루 별 {n}개|{n} estrellas al día|{n} étoiles par jour|{n} estrelas por dia
+Days old|天数|公開からの日数|나온 지 (일)|Días de vida|Âge en jours|Dias de vida
 More people on GitHub say they live here than in any of the other 29 cities we counted. {n} of the top eight are in India.|在我们统计的 30 座城市中，GitHub 上自称住在这里的人最多。前八名中有 {n} 座在印度。|調べた 30 都市の中で、GitHub でここに住むと書く人が最も多い街です。上位 8 都市のうち {n} つがインドです。|우리가 센 30개 도시 가운데 GitHub에서 이곳에 산다고 적은 사람이 가장 많습니다. 상위 8곳 중 {n}곳이 인도에 있습니다.|De las 30 ciudades que contamos, aquí es donde más gente en GitHub dice vivir. {n} de las ocho primeras están en la India.|Parmi les 30 villes comptées, c'est ici que le plus de gens sur GitHub disent vivre. {n} des huit premières sont en Inde.|Das 30 cidades que contamos, é aqui que mais gente no GitHub diz morar. {n} das oito primeiras ficam na Índia.
-Number {n} of the 30 cities we counted.|在我们统计的 30 座城市中排第 {n}。|調べた 30 都市中 {n} 位。|우리가 센 30개 도시 중 {n}위.|Número {n} de las 30 ciudades que contamos.|Numéro {n} des 30 villes comptées.|Número {n} das 30 cidades que contamos.
+This many people on GitHub say they live here. Number {n} of the 30 cities we counted.|有这么多人在 GitHub 上说自己住在这里。在我们统计的 30 座城市中排第 {n}。|GitHub でここに住むと書いた人の数です。調べた 30 都市中 {n} 位。|GitHub에서 이곳에 산다고 적은 사람 수입니다. 우리가 센 30개 도시 중 {n}위.|Tanta gente en GitHub dice que vive aquí. Número {n} de las 30 ciudades que contamos.|Autant de personnes sur GitHub disent vivre ici. Numéro {n} des 30 villes comptées.|Tanta gente no GitHub diz que mora aqui. Número {n} das 30 cidades que contamos.
 Open {c}|打开 {c}|{c} を開く|{c} 열기|Abrir {c}|Ouvrir {c}|Abrir {c}
 These are people who write the city in their GitHub profile. The moving lines are only for the look. They are not live traffic.|统计的是在 GitHub 个人资料里写了这座城市的人。移动的线条只是装饰，不是实时流量。|GitHub のプロフィールに都市名を書いた人の数です。動く線は演出で、実際の通信ではありません。|GitHub 프로필에 도시를 적은 사람 수입니다. 움직이는 선은 장식이며 실제 통신량이 아닙니다.|Son personas que escriben la ciudad en su perfil de GitHub. Las líneas son solo decorativas, no es tráfico real.|Ce sont les personnes qui indiquent la ville sur leur profil GitHub. Les lignes sont décoratives, ce n'est pas du trafic réel.|São pessoas que escrevem a cidade no perfil do GitHub. As linhas são só visuais, não é tráfego real.
 Taking off this month|本月走红|今月の急上昇|이달의 급상승|Despegando este mes|En plein essor ce mois-ci|Decolando este mês
-{n} stars in {d} days|{d} 天 {n} 颗星|{d} 日で {n} スター|{d}일 만에 별 {n}개|{n} estrellas en {d} días|{n} étoiles en {d} jours|{n} estrelas em {d} dias
 What is it|这是什么|これは何？|이게 뭐예요|Qué es|C'est quoi|O que é
 How to run it|怎么运行|動かし方|실행 방법|Cómo usarlo|Comment le lancer|Como usar
 Pick a field.|选择领域。|分野を選ぶ。|분야를 고르세요.|Elige un campo.|Choisissez un domaine.|Escolha uma área.

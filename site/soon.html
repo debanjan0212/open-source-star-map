@@ -2,15 +2,106 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Open source star map, 1 January</title><meta name="description" content="Find the right free tool for your work, with the real link. Opens 1 January 2027.">
 <style>
-@font-face{font-family:Rozha;src:url(fonts/rozha.woff2);font-display:swap}@font-face{font-family:Mona;src:url(fonts/mona.woff2);font-weight:200 900;font-display:swap}
-*{box-sizing:border-box;margin:0}html{color-scheme:dark}body{min-height:100svh;background:#05070b url(soon-wide.jpg) center bottom/cover no-repeat;color:#f6f4ef;font:500 19px/1.5 Mona,system-ui,sans-serif;display:grid;align-content:space-between;padding:max(7svh,28px) max(5vw,20px) max(4svh,24px)}
-h1{font:400 clamp(52px,10.5vw,150px)/.9 Rozha,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}p{max-width:34ch;margin-top:22px;font-size:clamp(18px,2vw,24px);text-shadow:0 0 14px #000}
-b{font:400 clamp(34px,5vw,68px)/1 Rozha,Georgia,serif;color:#ffc681;font-variant-numeric:lining-nums;display:block;min-height:1em}footer{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;text-shadow:0 0 14px #000,0 0 4px #000}a{color:#ffc681;display:inline-block;padding:10px 0}
-@media(max-aspect-ratio:3/4){body{background-image:url(soon-tall.jpg)}}
-</style></head><body>
-<main><h1>The link is coming.</h1><p>Pick your work. Get the right free tools, with the real links. No comment, no DM, no email.</p></main>
-<footer><div><b id="t">1 January 2027</b><span>Opens on 1 January, in the morning, India time.</span></div><a href="https://github.com/debanjan0212/open-source-star-map">See it being built on GitHub</a></footer>
-<script>
+@font-face{font-family:Bodoni;font-weight:400 900;src:url(fonts/bodoni.woff2) format("woff2")}@font-face{font-family:Hand;src:url(fonts/windsong.woff2) format("woff2")}@font-face{font-family:Mona;font-weight:200 900;src:url(fonts/mona.woff2) format("woff2")}
+:root{color-scheme:dark;--gold:#ffc681;--line:rgba(255,255,255,.2)}*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#010103 url(soon-wide.jpg) center bottom/cover fixed no-repeat;color:#f6f4ef;font:400 17px/1.5 Mona,system-ui,sans-serif;overflow-x:clip}body.live{background:#010103}
+#gl,#labels{position:fixed;inset:0;width:100%;height:100%;height:100lvh}#labels{pointer-events:none;overflow:hidden;display:none}
+main::before{content:'';position:absolute;inset:38% 0 0;background:linear-gradient(#0000,rgba(1,2,6,.62) 30%);z-index:-1}main{position:relative;z-index:0;min-height:100svh;display:grid;align-content:space-between;gap:clamp(20px,3.4svh,40px);padding:max(5svh,28px) max(5vw,20px) max(3.5svh,24px);text-shadow:0 0 16px #000,0 0 4px #000a}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(24px,5vw,80px);align-items:start}
+h1{font:400 min(11vw,18svh,180px)/.94 Bodoni,Georgia,serif;font-variation-settings:"opsz" 34;letter-spacing:-.015em}h1 i{display:inline-block;font:400 .86em/.8 Hand,cursive;color:var(--gold);padding:.32em .25em .3em .1em;margin:-.32em -.1em -.3em -.04em;letter-spacing:0}
+.top p{font-size:clamp(18px,1.6vw,23px);max-width:36ch;margin-top:20px}a{color:var(--gold)}
+#c{display:grid;grid-template-columns:repeat(4,auto);gap:0 clamp(14px,1.6vw,26px);text-align:center}#c b{display:block;font:400 clamp(44px,5.4vw,88px)/1 Bodoni,Georgia,serif;font-variation-settings:"opsz" 34;font-variant-numeric:tabular-nums lining-nums;min-width:1.15em}#c small{font:400 clamp(20px,1.7vw,28px)/1.2 Hand,cursive;color:var(--gold)}
+#c svg{display:block;width:100%;height:2px;margin-top:10px;overflow:visible}.when{grid-column:1/-1;font-size:15px;color:#d3d5da;margin-top:12px;text-align:right}
+.what,.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,36px)}.what div,.now a{border-top:1px solid var(--line);padding-top:12px}.what b,.now b{display:block;font:500 clamp(21px,2vw,30px)/1.1 Bodoni,Georgia,serif;font-variation-settings:"opsz" 17;margin-bottom:5px}.what span,.now span{font-size:15px;line-height:1.4;color:#dcdee3}
+.now{grid-template-columns:repeat(5,minmax(0,1fr))}.now a{color:inherit;text-decoration:none}.now b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now em{font-style:normal;font-size:14px;font-weight:600;color:var(--gold)}.now a:hover b{color:var(--gold)}h2{font:400 clamp(26px,2.3vw,36px)/1 Hand,cursive;margin-bottom:12px}
+footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;font-size:15px;color:#d3d5da}footer a{padding:8px 0}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}h1{font-size:min(17vw,14svh)}#c{justify-content:space-between}.when{text-align:left}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.now{grid-template-columns:repeat(5,58vw);overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}}
+</style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+<main><div class="top"><div><h1>The <i>link</i><br>is coming.</h1><p>Pick your work. Get the right free tools, with the real links. No comment, no DM, no email.</p></div>
+<div><div id="c" role="timer" aria-label="Time left"></div><div class="when">Opens on 1 January 2027, in the morning, India time.</div></div></div>
+<div class="what"><div><b>Pick your work</b><span>26 kinds. Film, health, law, factory, space, coding and more.</span></div><div><b>Pick your AI</b><span>Claude, Codex, Cursor, Gemini, or none at all.</span></div><div><b>Get the best 20</b><span>Real links to GitHub, with stars, licence and last change.</span></div><div><b>Take it your way</b><span>Copy it as a prompt, download a CSV, or save your list.</span></div></div>
+<div id="nw" hidden><h2>Rising fastest today</h2><div class="now" id="now"></div></div>
+<footer><span>30 cities. 7 languages. Free and open source.</span><a href="https://github.com/debanjan0212/open-source-star-map">See it being built on GitHub</a></footer><small id="when" hidden></small></main>
+<script src="three.min.js"></script><script>
+{const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>Math.round(x).toLocaleString('en-US');const still=matchMedia('(prefers-reduced-motion:reduce)').matches,CT=[["Bengaluru", 12.97, 77.59, 227696], ["London", 51.51, -0.13, 148265], ["New York", 40.71, -74.01, 130344], ["São Paulo", -23.55, -46.63, 127918], ["Pune", 18.52, 73.86, 127153], ["Hyderabad", 17.39, 78.49, 111136], ["Delhi", 28.61, 77.21, 100375], ["Chennai", 13.08, 80.27, 92820], ["Beijing", 39.9, 116.41, 90446], ["San Francisco", 37.77, -122.42, 82920], ["Mumbai", 19.08, 72.88, 82619], ["Paris", 48.86, 2.35, 75160], ["Toronto", 43.65, -79.38, 74003], ["Shanghai", 31.23, 121.47, 72617], ["Berlin", 52.52, 13.4, 70590], ["Seattle", 47.61, -122.33, 65791], ["Seoul", 37.57, 126.98, 65788], ["Tokyo", 35.68, 139.65, 60977], ["Istanbul", 41.01, 28.98, 57666], ["Singapore", 1.35, 103.82, 56591], ["Kolkata", 22.57, 88.36, 43589], ["Buenos Aires", -34.6, -58.38, 42818], ["Madrid", 40.42, -3.7, 42680], ["Sydney", -33.87, 151.21, 42630], ["Jakarta", -6.21, 106.85, 37926], ["Lagos", 6.52, 3.38, 37106], ["Nairobi", -1.29, 36.82, 34783], ["Cairo", 30.04, 31.24, 28837], ["Dubai", 25.2, 55.27, 27552], ["Mexico City", 19.43, -99.13, 11165]];
+const TZ={Bengaluru:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Hyderabad:'Asia/Kolkata',Kolkata:'Asia/Kolkata',Pune:'Asia/Kolkata',Chennai:'Asia/Kolkata','San Francisco':'America/Los_Angeles',Seattle:'America/Los_Angeles','New York':'America/New_York',Toronto:'America/Toronto','Mexico City':'America/Mexico_City','São Paulo':'America/Sao_Paulo','Buenos Aires':'America/Argentina/Buenos_Aires',London:'Europe/London',Paris:'Europe/Paris',Berlin:'Europe/Berlin',Madrid:'Europe/Madrid',Istanbul:'Europe/Istanbul',Lagos:'Africa/Lagos',Nairobi:'Africa/Nairobi',Cairo:'Africa/Cairo',Dubai:'Asia/Dubai',Singapore:'Asia/Singapore',Jakarta:'Asia/Jakarta',Tokyo:'Asia/Tokyo',Seoul:'Asia/Seoul',Beijing:'Asia/Shanghai',Shanghai:'Asia/Shanghai',Sydney:'Australia/Sydney'};
+
+/* the same Earth as the real page */
+const page='world';/* ---------- the Earth ---------- */
+const E=(()=>{const T=window.THREE,api={shot(){},city(){},orbit(){}};if(!T)return api;const cv=$('gl');let ren;try{ren=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch{cv.style.background='url(night.jpg) center/cover';return api}
+const V=(a,b,r=1)=>{a*=Math.PI/180;b*=Math.PI/180;return new T.Vector3(r*Math.cos(a)*Math.cos(b),r*Math.sin(a),-r*Math.cos(a)*Math.sin(b))},scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.05,60),U={t:{value:0},res:{value:new T.Vector2()},sun:{value:new T.Vector3()},fade:{value:0}};
+/* the visitor's part of the world, guessed from the time zone. No location is asked for. */
+const HERE=(()=>{let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}if(/Calcutta|Kolkata/.test(z))return[21,79];const c=CT.find(c=>TZ[c[0]]===z);if(c)return[c[1],c[2]];const y=new Date().getFullYear(),a=new Date(y,0,1).getTimezoneOffset(),b=new Date(y,6,1).getTimezoneOffset();return[a<b?-24:28,-Math.max(a,b)/4]})();
+const now=()=>{const d=new Date(),day=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5,h=d.getUTCHours()+d.getUTCMinutes()/60;const lat=-23.44*Math.cos(2*Math.PI*(day+10)/365),lon=(12-h)*15;U.sun.value.copy(V(lat,lon));return lon};let sunLon=now();setInterval(()=>sunLon=now(),1e4);
+const small=Math.min(innerWidth,innerHeight)<700,man=new T.LoadingManager(),tl=new T.TextureLoader(man),tex=f=>{const t=tl.load(f);t.anisotropy=Math.min(8,ren.capabilities.getMaxAnisotropy());t.wrapS=T.RepeatWrapping;return t};
+const eu={...U,dayT:{value:tex(small?'day2.jpg':'day.jpg')},nightT:{value:tex('night.jpg')},brc:{value:tex(small?'brc2.jpg':'brc.jpg')}};
+man.onProgress=(u,a,b)=>{if(a<b)$('when').textContent=`Loading the Earth, ${a} of ${b}`};man.onLoad=()=>{ready=true;api.onready?.();};let ready=false;
+const vs='varying vec3 vP;varying vec2 vUv;void main(){vP=position;vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const earth=new T.Mesh(new T.SphereGeometry(1,160,96),new T.ShaderMaterial({uniforms:eu,vertexShader:vs,fragmentShader:`
+varying vec3 vP;varying vec2 vUv;uniform sampler2D dayT,nightT,brc;uniform vec3 sun;uniform float fade,t;
+void main(){vec3 n=normalize(vP),v=normalize(cameraPosition-vP);vec2 px=vec2(1./3000.,1./1500.);
+vec3 b=texture2D(brc,vUv).rgb;float hx=texture2D(brc,vUv+vec2(px.x,0.)).r,hy=texture2D(brc,vUv+vec2(0.,px.y)).r;
+vec3 e=normalize(vec3(n.z,0.,-n.x)),no=cross(n,e),nb=normalize(n-(e*(hx-b.r)+no*(hy-b.r))*2.6);
+float d=dot(n,sun),db=dot(nb,sun),day=smoothstep(-.1,.22,d);float cl=smoothstep(.22,.95,texture2D(brc,vUv+vec2(t*.00035,0.)).b);
+vec3 dc=pow(texture2D(dayT,vUv).rgb,vec3(2.2));vec3 warm=mix(vec3(1.,.5,.24),vec3(1.),smoothstep(0.,.35,d));
+vec3 lit=dc*warm*(max(db,0.)*2.1+.02);float sp=pow(max(dot(reflect(-sun,nb),v),0.),mix(90.,14.,b.g))*(1.-smoothstep(.25,.75,b.g));lit+=warm*sp*.9*day;
+lit=mix(lit,warm*(max(d,0.)*1.7+.015),cl*.86);
+vec3 nt=pow(texture2D(nightT,vUv).rgb,vec3(2.2));float lum=dot(nt,vec3(.4,.4,.2));vec3 lights=max(nt-vec3(.004,.006,.014),0.)*vec3(1.3,.92,.58)*(1.7+lum*10.)*(1.-cl*.55)+vec3(.0022,.0040,.0088)*(1.+cl*2.6+dot(dc,vec3(3.)));
+vec3 c=mix(lights,lit,day);
+float f=1.-max(dot(n,v),0.);vec3 air=mix(vec3(1.,.38,.12),vec3(.22,.5,1.),smoothstep(-.12,.3,d));c+=air*pow(f,3.2)*smoothstep(-.28,.45,d)*1.15+vec3(.05,.1,.2)*pow(f,4.)*.35;
+
+c=1.-exp(-c*1.25);gl_FragColor=vec4(pow(c,vec3(1./2.2))*fade,1.);}`}));scene.add(earth);
+scene.add(new T.Mesh(new T.SphereGeometry(1.32,96,64),new T.ShaderMaterial({uniforms:U,side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:vs,fragmentShader:`varying vec3 vP;uniform vec3 sun;uniform float fade;void main(){vec3 rd=normalize(vP-cameraPosition),q=cameraPosition-rd*dot(cameraPosition,rd);float h=max(length(q),1.)-1.,s=dot(normalize(q),sun);
+vec3 c=mix(vec3(1.,.4,.14),vec3(.24,.52,1.),smoothstep(-.12,.3,s))*(exp(-h*34.)*.5+exp(-h*95.)*1.)*smoothstep(-.32,.4,s)+vec3(.10,.2,.36)*exp(-h*42.)*.28;c=1.-exp(-c*1.3);gl_FragColor=vec4(pow(c,vec3(1./2.2))*fade*smoothstep(.32,.2,h),1.);}`})));
+/* one glowing ribbon type for cables, beams and orbits */
+const ribbon=(paths,w,mode=0)=>{const P=[],Q=[],S=[],A=[],C=[],I=[];let o=0;for(const p of paths){const m=p.pts.length;p.pts.forEach((v,i)=>{const d=p.pts[Math.min(i+1,m-1)].clone().sub(p.pts[Math.max(i-1,0)]).normalize();for(const s of[-1,1]){P.push(v.x,v.y,v.z);Q.push(d.x,d.y,d.z);S.push(s,i/(m-1));A.push(p.seed,p.sp);C.push(...(p.col||[1,.75,.45]))}if(i)I.push(o-2,o-1,o,o-1,o+1,o);o+=2})}
+ const g=new T.BufferGeometry(),f=(k,a,z)=>g.setAttribute(k,new T.Float32BufferAttribute(a,z));f('position',P,3);f('dir',Q,3);f('st',S,2);f('sd',A,2);f('col',C,3);g.setIndex(I);const u={...U,a:{value:0},w:{value:w},red:{value:0}};
+ const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,defines:{M:mode},vertexShader:`attribute vec3 dir,col;attribute vec2 st,sd;uniform vec2 res;uniform float t,w;varying vec2 q;varying vec3 vc;varying float tr;
+ void main(){float x=fract(t*sd.y+sd.x)*1.5-.2,b=x-st.y;tr=b>0.?exp(-b*7.):exp(b*160.);vec4 a=projectionMatrix*modelViewMatrix*vec4(position,1.),c=projectionMatrix*modelViewMatrix*vec4(position+dir*.01,1.);vec2 d=c.xy/c.w*res-a.xy/a.w*res;d=length(d)>1e-5?normalize(d):vec2(1.,0.);float k=w;
+ #if M==0
+ k*=.55+2.6*tr*tr;
+ #endif
+ a.xy+=vec2(-d.y,d.x)*st.x*k/res*a.w*2.;gl_Position=a;q=st;vc=col;}`,fragmentShader:`uniform float a,red,fade;varying vec2 q;varying vec3 vc;varying float tr;void main(){float e=smoothstep(0.,1.,1.-abs(q.x));vec3 c=mix(vc,vec3(1.,.22,.1),red);
+ #if M==1
+ float s=pow(1.-q.y,1.6);c=c*s*1.1+vec3(1.)*pow(s,7.)*.6;
+ #else
+ float g=sin(q.y*3.14159);c=c*(.2+1.1*tr)*smoothstep(0.,.12,g)+vec3(1.,.95,.88)*pow(tr,5.)*.9;
+ #endif
+ gl_FragColor=vec4(c*e*a*fade,1.);}`}));m.frustumCulled=false;m.visible=false;scene.add(m);return m};
+const arc=(a,b,i,col,lift=1)=>{const p=V(a[1],a[2]),q=V(b[1],b[2]),an=p.angleTo(q),pts=[];for(let j=0;j<=72;j++){const u=j/72,s=Math.sin(an);pts.push(p.clone().multiplyScalar(Math.sin((1-u)*an)/s).add(q.clone().multiplyScalar(Math.sin(u*an)/s)).normalize().multiplyScalar(1.002+Math.sin(u*Math.PI)*(.03+an*.15)*lift))}return{pts,seed:i*.618%1,sp:.10+.05*((i*.37)%1),col}};
+const by=Object.fromEntries(CT.map(c=>[c[0],c])),pairs=[],hub=(h,l)=>l.split(',').forEach(x=>pairs.push([by[h],by[x]]));
+hub('Bengaluru','London,San Francisco,Singapore,Dubai,Berlin,Tokyo,Sydney,Nairobi,Delhi,New York,Jakarta,Seoul');hub('London','New York,Lagos,Berlin,Istanbul,São Paulo,Toronto,Cairo,Mumbai');hub('San Francisco','Tokyo,New York,Mexico City,Seattle,Shanghai,Sydney,São Paulo');hub('Singapore','Jakarta,Shanghai,Sydney,Hyderabad,Chennai');hub('Beijing','Seoul,Berlin,Tokyo,Delhi');hub('Paris','Madrid,Buenos Aires,Pune,Cairo');
+const gold=[1,.72,.4],ice=[.55,.78,1],L={net:ribbon(pairs.map((p,i)=>arc(p[0],p[1],i,i%3===1?ice:gold)),1.5),beam:ribbon(CT.map(c=>({pts:Array.from({length:9},(_,i)=>V(c[1],c[2],1+i/8*(.02+c[3]/227696*.24))),seed:0,sp:0,col:gold})),3.4,1)};
+const orbs=[];for(let i=0;i<5;i++){const r=1.24+i*.09,ax=new T.Euler(.5+i*.55,i*1.26,.35*i),pts=Array.from({length:181},(_,j)=>new T.Vector3(Math.cos(j/90*Math.PI)*r,0,Math.sin(j/90*Math.PI)*r).applyEuler(ax));orbs.push(ribbon([{pts,seed:i*.23,sp:.085-.006*i,col:[1,.86,.68]}],1.5))}
+let fd=0;
+/* camera */
+let W=0,H=0,cur=null,want='rise',cityI=0,act=0,last=0,mx=0,my=0,spin=0;const wide=()=>W>820&&W>H*.9;
+const dimS=()=>scrollY>innerHeight*.45?.22:1;const goal=()=>{const w=wide();if(want==='rise')return{p:V(HERE[0]-(w?31:27),HERE[1]-(w?16:2)+spin,w?2.35:3.05),l:V(0,0,0),o:[w?.08:0,w?.75:.56],a:1};
+ if(want==='city'){const c=CT[cityI],s=c[1]>=0?-1:1;return{p:V(c[1]+s*(w?25:24),c[2]-7,w?1.66:1.9),l:V(c[1]+s*-3,c[2],.98),o:w?[.22,-.09]:[.02,-.2],a:1}}
+ if(want==='dive'){const c=CT[cityI];const s=c[1]>=0?-1:1;return{p:V(c[1]+s*25,c[2]-7,w?1.66:1.9),l:V(c[1]+s*-3,c[2],.98),o:w?[.22,-.09]:[.02,-.2],a:.55}}
+ if(want==='orbit')return{p:V(24,CT[0][2]+50+act*22+spin,w?3.9:5.6),l:V(0,0,0),o:w?[.24,-.02]:[0,-.2],a:w?1:.42};
+ return{p:V(14,sunLon+112+spin,4.2),l:V(0,0,0),o:w?[.42,.1]:[.3,-.3],a:.42}};
+const lab=$('labels'),tags={};function tag(id,html,v,cls,on,used){let e=tags[id];if(!e){if(!on)return;e=tags[id]=document.createElement('div');e.dataset.n=id;lab.append(e)}if(e._h!==html){e.innerHTML=html;e._h=html;e._w=0}if(e._c!==cls){e.className=e._c=cls;e._w=0}const q=v.clone().project(cam),f=v.clone().normalize().dot(cam.position.clone().normalize())>1/cam.position.length()+.03,x=(q.x+1)/2*W,y=(1-q.y)/2*H;if(!e._w)e._w=e.offsetWidth||90;let ok=false,dx=0,dy=-38;if(on&&f&&x>8&&x<W-6&&y>50&&y<H-20)for(const[p,o]of[[0,-38]]){const b=[x+p,y+o-2,x+p+e._w+8,y+o+40];if(b[0]>4&&b[2]<W-6&&!used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1])){used.push(b);ok=true;dx=p;dy=o;break}}e.style.opacity=ok?1:0;e.style.pointerEvents=ok?'auto':'none';e.style.transform=`translate(${(x+dx).toFixed(1)}px,${(y+dy).toFixed(1)}px)`}
+function size(){const w=innerWidth,h=cv.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;ren.setPixelRatio(Math.min(devicePixelRatio||1,small?2:1.75));ren.setSize(W,H,false);cam.aspect=W/H;U.res.value.set(W,H)}
+const fadeTo=(m,v,d)=>{if(!m)return;const u=m.material.uniforms.a;u.value+=(v-u.value)*Math.min(1,d*3);m.visible=u.value>.004};
+function frame(ms){const dt=Math.min(.05,(ms-last)/1e3||.016);last=ms;size();U.t.value=still?6:ms/1e3;if(!still&&want!=='city'&&want!=='dive')spin+=dt*2.6;const g=goal();
+ if(!cur)cur={d:g.p.clone().normalize(),r:g.p.length()*1.5,l:g.l.clone(),o:[...g.o],a:g.a};const e=still?1:1-Math.exp(-dt*(want==='rise'&&ms<6e3?1.1:1.9)),gd=g.p.clone().normalize();if(cur.d.dot(gd)<-.95)gd.add(new T.Vector3(.2,.4,.1)).normalize();
+ cur.d.lerp(gd,e).normalize();cur.r+=(g.p.length()-cur.r)*e;if(want==='city'&&cur.d.angleTo(gd)>.5)cur.r+=(2.5-cur.r)*e*.8;cur.l.lerp(g.l,e);cur.o[0]+=(g.o[0]-cur.o[0])*e;cur.o[1]+=(g.o[1]-cur.o[1])*e;
+ const drift=still?0:Math.sin(ms/9e3)*.03;cam.position.copy(cur.d).applyAxisAngle(new T.Vector3(0,1,0),drift+mx*.05).multiplyScalar(cur.r);cam.position.y+=my*.04;cam.lookAt(cur.l);cam.setViewOffset(W,H,-cur.o[0]*W,-cur.o[1]*H,W,H);cam.updateMatrixWorld()
+ cv.style.opacity=g.a;if(ready)fd+=(1-fd)*(still?1:dt*1.1);U.fade.value=fd;
+ const c=want==='city',o=want==='orbit';fadeTo(L.net,c||want==='rise'?.95:o?.35:want==='side'?.8:0,dt);fadeTo(L.beam,want==='dive'?0:c?1:want==='rise'?.55:0,dt);orbs.forEach((m,i)=>{fadeTo(m,o?(i===act?1.5:.4):0,dt);m.material.uniforms.w.value=i===act?2.6:1.3});
+ const used=[];if(c){const q=$('places').getBoundingClientRect();used.push([q.left,q.top-40,q.right,q.bottom])}CT.forEach((x,i)=>tag(x[0],`${esc(x[0])}<small>${n(x[3])}</small>`,V(x[1],x[2],1.01+x[3]/227696*.13),'',c&&(i<14||i===cityI),used));
+ ren.render(scene,cam)}
+let raf=0;const loop=ms=>{raf=requestAnimationFrame(loop);frame(ms)};const go=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(loop)};document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else go()});go();
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+api.shot=s=>want=s;api.high=c=>V(c[1],c[2]).dot(U.sun.value);api.city=i=>cityI=i;api.orbit=i=>act=i;
+return api})();
+
+
+if(E.high)document.body.classList.add('live');
 // opens with the first morning run of 1 January
-const end=Date.parse('2027-01-01T05:41:00+05:30'),t=document.getElementById('t'),p=x=>String(x).padStart(2,'0'),f=()=>{const s=Math.floor((end-Date.now())/1e3);if(s<=0){t.textContent='Opening now';return}t.textContent=`${Math.floor(s/86400)}d ${p(Math.floor(s/3600)%24)}h ${p(Math.floor(s/60)%60)}m ${p(s%60)}s`};f();setInterval(f,1000);
+const end=Date.parse('2027-01-01T05:41:00+05:30'),L=['days','hours','minutes','seconds'],mx=[7,24,60,60];$('c').innerHTML=L.map(x=>`<div><b></b><small>${x}</small><svg viewBox="0 0 100 2" preserveAspectRatio="none"><path d="M0 1H100" stroke="#fff3" stroke-width="2"/><path class="g" d="M0 1H100" stroke="#ffc681" stroke-width="2" pathLength="1" stroke-dasharray="1"/></svg></div>`).join('');
+const bs=$('c').querySelectorAll('b'),gs=$('c').querySelectorAll('.g'),tick=()=>{const s=Math.max(0,Math.floor((end-Date.now())/1e3)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];v.forEach((x,i)=>{const t=String(x).padStart(2,'0');if(bs[i].textContent!==t){bs[i].textContent=t;gs[i].setAttribute('stroke-dashoffset',1-Math.min(1,x/mx[i]));if(!still)bs[i].animate([{opacity:.2,transform:'translateY(-.14em)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}})};tick();setInterval(tick,1000);
+fetch('data.json').then(r=>r.json()).then(D=>{const day=new Date(D.at.slice(0,10));$('now').innerHTML=D.repos.filter(r=>r.g==='new'&&(day-new Date(r.c))/864e5>=3).sort((a,b)=>b.v-a.v).slice(0,5).map(r=>`<a href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener"><em>+${n(r.v)} stars a day</em><b>${esc(r.n.split('/')[1])}</b><span>${esc(D.say?.[r.n]||r.d||'')}</span></a>`).join('');$('nw').hidden=false}).catch(()=>{});
+}
 </script></body></html>
