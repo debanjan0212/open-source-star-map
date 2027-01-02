@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="One page to find free tools and AI skills. Say what you need in your own words, or use filters, and get the best GitHub projects with direct links, a ready prompt, a CSV and a saved list. Also a board of what is rising or going quiet, new projects this month, how to run them, what an AI model costs, and a live 3D Earth with 30 city maps.">
+<meta property="og:title" content="Open source star map">
+<meta property="og:description" content="Say what you need in your own words. Get the best free tools, with direct links.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://debanjan0212.github.io/open-source-star-map/">
+<meta property="og:image" content="https://debanjan0212.github.io/open-source-star-map/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Open source star map</title>
 <style>
 @font-face{font-family:Mona;font-weight:200 900;font-stretch:75% 125%;src:url(fonts/mona.woff2) format("woff2")}
@@ -97,7 +105,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 <div class="ff"><small id="lu">I use</small><div class="chips" id="fu" role="group" aria-labelledby="lu"></div></div>
 <div class="ff"><small id="lk">I want</small><div class="chips" id="fk" role="group" aria-labelledby="lk"></div></div>
 </div>
-<div class="fb"><b id="fn" role="status"></b><div class="acts"><button class="btn" id="fz" hidden>Clear</button><button class="btn on" id="fp">Copy as a prompt</button><button class="btn" id="fc">Download CSV</button><button class="btn" id="fs" aria-pressed="false">Saved</button></div></div>
+<div class="fb"><b id="fn" role="status"></b><div class="acts"><button class="btn" id="fz" hidden>Clear</button><button class="btn on" id="fp">Copy as a prompt</button><button class="btn" id="fh">Share</button><button class="btn" id="fc">Download CSV</button><button class="btn" id="fs" aria-pressed="false">Saved</button></div></div>
 <div class="rank" id="fl"></div><div class="acts"><button class="btn" id="fa">Show all</button></div>
 <small id="fg">Best means liked, looked after, and free to use. We have not tested these. A skill or an MCP server can run commands on your computer, so read it first.</small>
 <details id="fh"><summary>Already have some? We will skip them.</summary><p>Run this, then paste the answer below. It stays in your browser.</p><pre>ls ~/.claude/skills
@@ -200,7 +208,7 @@ return api})();
 const slug=s=>s.normalize('NFD').replace(/[^a-zA-Z ]/g,'').toLowerCase().replace(/ /g,'-');const V={world:'World',kits:'Find',new:'New',run:'Run',cost:'Cost'};$('nav').innerHTML=Object.entries(V).map(([i,t])=>`<button data-v="${i}">${t}</button>`).join('');let page='world',sec='';
 const see=()=>{if(page!=='world'){E.shot($('v-'+page).dataset.s);sec='';return}const m=innerHeight*.55;let s=null;for(const x of $('v-world').children)if(x.getBoundingClientRect().top<m)s=x;s=s||$('s1');E.shot(s.dataset.s);if(s.id!==sec){sec=s.id;if(sec==='s2')city(ci);if(sec==='s3')proj(pi)}};
 const pages=['world','kits','new','run','cost','city'];const show=v=>{let cy=null;if(v?.startsWith('city-')){cy=CT.findIndex(c=>slug(c[0])===v.slice(5));v=cy<0?'world':'city'}if(!pages.includes(v))v='world';page=v;for(const i of pages)$('v-'+i).hidden=i!==v;if(v==='city')openCity(cy);else closeCity();for(const b of $('nav').children)b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');const h=$('v-'+v).querySelector('h2');if(v!=='world'&&v!=='city')kin(h,HD.get(h));see()};
-$('nav').onclick=e=>{const v=e.target.dataset.v;if(v){location.hash=v;scrollTo(0,0)}};addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('scroll',see,{passive:true});addEventListener('resize',see);
+$('nav').onclick=e=>{const v=e.target.dataset.v;if(v){location.hash=v;scrollTo(0,0)}};addEventListener('hashchange',go);addEventListener('scroll',see,{passive:true});addEventListener('resize',see);
 $('hw').onclick=e=>{const w=e.target.dataset.w;if(w){$('fq').value='';dx('');location.hash='kits';scrollTo(0,0);$('fw').querySelector(`[data-i=${w}]`).click()}};$('rise').onclick=e=>{const b=e.target.closest('[data-r]');if(b)open(b.dataset.r)};$('gk').onclick=()=>{location.hash='kits';scrollTo(0,0)};$('fly').onclick=()=>$('s2').scrollIntoView({behavior:still?'auto':'smooth'});
 /* cities */
 const IND=new Set(['Bengaluru','Delhi','Mumbai','Hyderabad','Kolkata','Pune','Chennai']);let ci=0,cr=0;const drawP=()=>$('places').innerHTML=CT.slice(0,10).map((c,i)=>`<button data-c="${i}" aria-pressed="${i===ci}">${c[0]}<u><i style="width:${c[3]/CT[0][3]*100}%"></i></u><b>${k(c[3])}</b></button>`).join('');
@@ -282,7 +290,7 @@ let WHY=new Map();const said=()=>$('fq').value.trim().length>1&&!onlySaved,hit=(
  if(said()){const l=ask($('fq').value);WHY=new Map(l.map(x=>[x.r,x.why]));return l.map(x=>x.r).filter(fresh).slice(0,TOP)}
  // full apps work next to any AI, so the AI filter is only for things that plug into one
  return FD.r.filter(r=>(F.k==='all'||r.k===F.k)&&(F.u==='any'||r.u.includes(F.u)||(!r.u.length&&(r.k==='mcp'||r.k==='app')))&&r.w.includes(F.w)&&fresh(r)).sort((a,b)=>b.q+(F.u!=='any'&&b.u.includes(F.u))-a.q-(F.u!=='any'&&a.u.includes(F.u)))};
-const finder=()=>{const l=hit(),q=said(),top=q?5:TOP,s=all?l:l.slice(0,top);$('ffs').hidden=q;$('fz').hidden=!q;$('fn').textContent=!FD?'':onlySaved?tr('{n} saved',{n:l.length}):l.length>top?tr('{n} best of {m}',{n:top,m:n(l.length)}):tr('{n} found',{n:l.length});
+const finder=()=>{const l=hit(),q=said(),top=q?5:TOP,s=all?l:l.slice(0,top);$('ffs').hidden=q;$('fz').hidden=!q;$('fh').hidden=onlySaved||!l.length;$('fn').textContent=!FD?'':onlySaved?tr('{n} saved',{n:l.length}):l.length>top?tr('{n} best of {m}',{n:top,m:n(l.length)}):tr('{n} found',{n:l.length});
  $('fl').innerHTML=s.map(r=>{const y=q&&WHY.get(r),g=T.findIndex(t=>t.r===r.n);return`<div><a href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener"><b>${esc(short(r.n))}</b></a><span>${esc(D.say?.[r.n]||r.d)}<small><i>${tr(KK[r.k])}</i> · ${k(r.s)} ★ · ${esc(r.l&&r.l!=='NOASSERTION'?r.l:tr('Check the licence'))}${y?` · ${esc(y.length?tr('You said {w}',{w:y.join(', ')}):tr('Fits {w}',{w:tr(WK[r.w[0]])}))}`:''}</small></span><i>${g>=0?`<a href="#run" data-g="${g}">How to run it</a>`:`<a href="https://github.com/${esc(r.n)}#readme" target="_blank" rel="noopener">How to run it</a>`}<button data-s="${esc(r.n)}" aria-pressed="${sv.includes(r.n)}">${sv.includes(r.n)?'Saved':'Save'}</button></i></div>`}).join('')||`<p>${!FD?'Loading the list.':q?'Nothing close to that. Try simpler words, like invoice or photo.':'Nothing here yet. Try another kind, or choose Anything.'}</p>`;
  $('fa').hidden=all||l.length<=top;$('fa').textContent=tr('Show all {n}',{n:n(l.length)});$('fs').textContent=tr('My saved list ({n})',{n:sv.length})};
 const redo=()=>{all=false;onlySaved=false;$('fs').setAttribute('aria-pressed',false);finder()},told=(b,t)=>{const o=b.textContent;b.textContent=tr(t);setTimeout(()=>b.textContent=o,1800)};
@@ -291,6 +299,9 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catc
 const save20=async()=>{const c=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',t='\ufeff'+[['No','Name','Link','What it does','Kind','Works with','Stars','Last change','Licence'],...hit().slice(0,TOP).map((r,i)=>[i+1,short(r.n),'https://github.com/'+r.n,r.d,KK[r.k],r.u.map(x=>UK[x]).join(', ')||'Any',r.s,r.p,r.l||'Not found'])].map(x=>x.map(c).join(',')).join('\r\n'),f='star-map-'+(onlySaved?'saved':said()?'my-need':F.w)+'.csv';
  if(window.claude?.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:f,data:t});return}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 const dx=chips('fx',EX,'',i=>{$('fq').value=EX[i];redo()});$('fz').onclick=()=>{$('fq').value='';dx('');redo();$('fq').focus()};$('fq').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('fq').blur()}};chips('fw',WK,F.w,i=>{F.w=i;redo()});chips('fu',UK,F.u,i=>{F.u=i;redo()});chips('fk',KK,F.k,i=>{F.k=i;redo()});$('fq').oninput=()=>{dx('');redo()};$('ft').oninput=finder;
+/* a link that opens the same answer: #kits?q=words, or #kits?w=work&u=ai&k=kind. The part after # never reaches a server */
+function go(){const[v,p]=location.hash.slice(1).split('?');show(v);if(!p)return;const a=new URLSearchParams(p),q=(a.get('q')||'').slice(0,300);dx('');$('fq').value=q;if(!q)for(const[id,x,M]of[['fw','w',WK],['fu','u',UK],['fk','k',KK]]){const i=a.get(x);if(Object.hasOwn(M,i))$(id).querySelector(`[data-i=${i}]`).click()}redo()}
+$('fh').onclick=async e=>{const url='https://debanjan0212.github.io/open-source-star-map/#kits?'+new URLSearchParams(said()?{q:$('fq').value.trim()}:F);if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:document.title,url})}catch(x){if(x.name==='AbortError')return}told(e.target,await copy(url)?'Link copied':'Could not copy')};
 $('fa').onclick=()=>{all=true;finder()};$('fs').onclick=()=>{onlySaved=!onlySaved;$('fs').setAttribute('aria-pressed',onlySaved);finder()};$('fp').onclick=async e=>{if(hit().length)told(e.target,await copy(prompt20())?'Copied':'Could not copy')};$('fc').onclick=async e=>{if(hit().length)try{await save20();told(e.target,'Done')}catch{told(e.target,'Not saved')}};
 $('fl').onclick=e=>{if(e.target.dataset.g){pick=+e.target.dataset.g;guide();scrollTo(0,0);return}const x=e.target.dataset.s;if(!x)return;sv=sv.includes(x)?sv.filter(y=>y!==x):[...sv,x];try{localStorage.setItem('saved',JSON.stringify(sv))}catch{}finder()};
 fetch('find.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{FD=d;finder()}).catch(()=>{$('fl').innerHTML='<p>The list did not load. Please open the page again.</p>'});finder();
@@ -342,7 +353,7 @@ let up=false;const U0=()=>up;E.onready=()=>{up=true;$('when').textContent=''};
 async function setLang(l){if(l!=='en'&&!DIC){try{DIC=await fetch('i18n.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch{l='en'}}lang=l;document.documentElement.lang=l;$('lang').value=l;$('lc').textContent={zh:'中文',ja:'日本語',ko:'한국어'}[l]||l.toUpperCase();const cj={zh:'SC',ja:'JP',ko:'KR'}[l];if(cj&&!$('f'+cj)){const f=document.createElement('link');f.id='f'+cj;f.rel='stylesheet';f.href=`https://fonts.googleapis.com/css2?family=Noto+Serif+${cj}:wght@900&display=swap`;document.head.append(f)}
  try{localStorage.setItem('lang',l)}catch{}walk(document.body);finder();for(const[el,[t,o]]of kinned)if(el.isConnected)kin(el,t,o);if(D.at){const s=sec;fill();sec=s}if(sec==='s2')city(ci);if(sec==='s3')proj(pi);if(page==='city')time();}
 $('lang').onchange=e=>setLang(e.target.value);
-const boot=()=>{let l='';try{l=localStorage.getItem('lang')}catch{}l=l||(navigator.language||'').slice(0,2);if(LS.includes(l))setLang(l);kin($('t1'),'The world is building.');show(location.hash.slice(1))};for(const[h,t]of HD)kin(h,t);preset('reel');guide();drawP();
+const boot=()=>{let l='';try{l=localStorage.getItem('lang')}catch{}l=l||(navigator.language||'').slice(0,2);if(LS.includes(l))setLang(l);kin($('t1'),'The world is building.');go()};for(const[h,t]of HD)kin(h,t);preset('reel');guide();drawP();
 (document.fonts?.load?Promise.race([document.fonts.load('60px Bodoni'),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(boot,boot);
 fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;fill()}).catch(()=>{$('when').textContent='The project list did not load. Please open the page again.'});
 }

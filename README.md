@@ -28,7 +28,7 @@ This is the other way. The link is right there. Open it, try it, close it.
 
 1. **Say what you need.** "I run a small shop. I need bills and stock." You get five tools, with links.
 2. **Or use the filters.** 26 kinds of work, your AI, and the kind: skills, MCP servers, agents, rules or full apps.
-3. **Take the list.** Open the links, copy them as a prompt for your AI, download a CSV, or save them.
+3. **Take the list.** Open the links, copy them as a prompt for your AI, download a CSV, save them, or share a link that opens the same answer.
 
 Already have some? Paste their names and it skips them.
 

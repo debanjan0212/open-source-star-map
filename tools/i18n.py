@@ -8,6 +8,8 @@ You said {w}|你提到 {w}|あなたの言葉 {w}|입력한 말 {w}|Dijiste {w}|
 Fits {w}|适合{w}|{w} に合う|{w}에 맞음|Sirve para {w}|Convient à {w}|Serve para {w}
 Nothing close to that. Try simpler words, like invoice or photo.|没有找到接近的。试试更简单的词，例如 invoice 或 photo。|近いものがありません。invoice や photo のような簡単な言葉で試してください。|비슷한 것이 없습니다. invoice나 photo처럼 쉬운 단어로 해보세요.|No hay nada parecido. Prueba palabras más simples, como invoice o photo.|Rien d'approchant. Essayez des mots plus simples, comme invoice ou photo.|Nada parecido. Tente palavras mais simples, como invoice ou photo.
 Rising or going quiet?|在上升，还是在沉寂？|伸びている？静かになった？|뜨는 중, 아니면 조용해지는 중?|¿Subiendo o apagándose?|En hausse ou en sommeil ?|Subindo ou parando?
+Share|分享|共有|공유|Compartir|Partager|Compartilhar
+Link copied|链接已复制|リンクをコピーしました|링크를 복사했습니다|Enlace copiado|Lien copié|Link copiado
 Clear|清除|消す|지우기|Borrar|Effacer|Limpar
 Rising|上升中|上昇中|상승 중|Subiendo|En hausse|Subindo
 Going quiet|渐渐沉寂|静かになった|조용해지는 중|Apagándose|En sommeil|Parando
