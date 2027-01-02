@@ -4,6 +4,7 @@ Newest first. One line for each real change, with the reason.
 
 ## 26 December 2026
 
+- **Share.** A link that opens the same answer, for your own words or for the filters. The part after # stays in the browser and never reaches a server. The best five can change by the day, because the list is fresh every morning. Chat apps show one preview picture for the whole site, not one for each answer.
 - **Say it in your own words.** "I am a wedding photographer. I want to edit faster." gives five tools with links. It matches words and a small list of jobs and similar words. It is not an AI, it works in your browser, and nothing you type is sent anywhere. English works best. `node tools/ask_test.js` checks 40 sentences. It is weak on some, a restaurant that wants online orders is one.
 - **Rising or going quiet.** Stars gained in the last seven days on one side, and on the other side big projects closed by their makers or with no new code for six months. Star history starts on 25 December, so the first full week is on 1 January.
 - **More than 80 fake pages removed from the finder.** They copied paid Windows software, each had around 400 stars, and not one had a fork. They were in the list for one day, while the public address showed only the coming soon page. The list now drops anything whose forks are under half a percent of its stars. A few honest projects may go with them.
